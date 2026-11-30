@@ -257,6 +257,7 @@
     .contact-lines a.main.wa:hover { color: #232a0e; box-shadow: 0 16px 40px -8px rgba(200,210,120,.6), inset 0 1px 0 rgba(255,255,255,.7); }
     .wa-ico { width: 20px; height: 20px; fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linejoin: round; }
     .kicker[hidden] { display: none; }
+    #hero-btn[hidden] { display: none; }
     @media (prefers-reduced-motion: reduce) {
       #fall-feather { display: none; }
       .hero-content > *, .title-block > h1, .hero .title-block > p, .title-block > #hero-btn, .hero h1 span { animation: none; opacity: 1; transform: none; }
@@ -363,7 +364,8 @@
         $('hero-kicker').hidden = !d.hero.kicker;
         $('hero-title').textContent = d.hero.title;
         $('hero-subtitle').textContent = d.hero.subtitle;
-        $('hero-btn').textContent = d.hero.button_text;
+        $('hero-btn').textContent = d.hero.button_text || '';
+        $('hero-btn').hidden = !d.hero.button_text;   // empty text = button hidden
         $('hero-btn').href = d.hero.button_link || '#contact';
 
         const months = ['ינואר','פברואר','מרץ','אפריל','מאי','יוני','יולי','אוגוסט','ספטמבר','אוקטובר','נובמבר','דצמבר'];
@@ -404,6 +406,7 @@
         $('about-title').textContent = d.about.title;
         $('about-text').textContent = d.about.text;
         $('about-img').src = rel(d.about.image);
+        $('about-img').style.objectPosition = posOf(d.about);
 
         $('services-title').textContent = d.services_title;
         $('services').innerHTML = (d.services || []).map(s =>
@@ -412,7 +415,7 @@
         $('gallery-section').hidden = !(d.gallery || []).filter(g => g.image).length;
         $('gallery-title').textContent = d.gallery_title;
         $('gallery').innerHTML = (d.gallery || []).map(g =>
-          `<figure><img src="${esc(g.image)}" alt="${esc(g.caption)}" loading="lazy">
+          `<figure><img src="${esc(rel(g.image))}" alt="${esc(g.caption)}" loading="lazy" style="object-position:${posOf(g)}">
            ${g.caption ? `<figcaption>${esc(g.caption)}</figcaption>` : ''}</figure>`).join('');
 
         const c = d.contact || {};
@@ -480,11 +483,13 @@
     // נוצה אחת שמרחפת ברוח כמו נוצה אמיתית:
     // מתנדנדת כמו מטוטלת קלה (נוטה לכיוון התנועה ומתרוממת מעט בקצוות), עם משבי רוח אקראיים ורכים.
     // כשרווח שחור בין קטגוריות מגיע לאמצע המסך – היא נסחפת למרכז הדף. בתוך הקטגוריות היא זזה לשוליים (פעם ימין, פעם שמאל).
-    // היא לעולם לא נראית מעל טקסט: אם היא מתקרבת לטקסט היא נעלמת בעדינות.
+    // כשהדף עומד: היא נודדת לאט מצד לצד ברווח, ומדי פעם מרחפת החוצה משמאל, נעלמת לשנייה-שתיים ונכנסת בחזרה.
+    // היא לעולם לא נראית מעל טקסט: ככל שהיא מתקרבת לטקסט, לתמונה או לקופסה – היא דוהה בהדרגה, ונעלמת לגמרי לפני שהיא נוגעת.
     (function () {
       const f = document.getElementById('fall-feather');
       if (!f || matchMedia('(prefers-reduced-motion: reduce)').matches) return;
       const TEXT = 'h1,h2,h3,p,li,figcaption,.btn,.card,.contact-lines a,.musician-name,.show-date,.kicker,footer';
+      const SOLID = 'img:not(#fall-feather),.musician,.card,.hero';             // boxes/images she may pass behind – fades softly before them
       const MAX_OPACITY = 0.5;
 
       // smooth random "wind" (1D value noise with soft interpolation – never repeats exactly)
@@ -502,7 +507,7 @@
 
       function measure() {
         boxes = [];
-        document.querySelectorAll(TEXT).forEach(el => {
+        document.querySelectorAll(TEXT + ',' + SOLID).forEach(el => {
           if (el.closest('[hidden]')) return;
           const r = el.getBoundingClientRect();
           if (r.width > 1 && r.height > 1 && r.bottom > -150 && r.top < H + 150) boxes.push(r);
@@ -515,11 +520,16 @@
         const last = secs[secs.length - 1];
         if (last) gaps.push(last.getBoundingClientRect().bottom + scrollY);
       }
-      function hits(cx, cy, rad, pad) {
-        for (const r of boxes)
-          if (cx + rad > r.left - pad && cx - rad < r.right + pad && cy + rad > r.top - pad && cy - rad < r.bottom + pad) return true;
-        return false;
+      function clearance(cx, cy, rad) {    // free distance from the feather's edge to the nearest text/box
+        let m = Infinity;
+        for (const r of boxes) {
+          const dx = Math.max(r.left - cx, 0, cx - r.right), dy = Math.max(r.top - cy, 0, cy - r.bottom);
+          m = Math.min(m, Math.hypot(dx, dy) - rad);
+        }
+        return m;
       }
+      // idle wandering: 'follow' (normal) → 'wander' (side to side) → 'exit' (floats off to the left) → 'out' (1–2 s) → 'enter'
+      let mode = 'follow', idleX = 0, nextExit = 0, outUntil = 0;
       addEventListener('resize', () => { W = innerWidth; H = innerHeight; findGaps(); });
       addEventListener('load', findGaps); setTimeout(findGaps, 1500); findGaps();
 
@@ -547,8 +557,22 @@
         // inside a black gap it roams sideways along the gap; beside the text it roams up and down the margin
         still = ds === 0 ? still + dt : 0;
         const roam = smooth(0.6, 3.5, still);
-        tx += roam * near * (roamX(t * 0.14) * 0.7 + Math.sin(t * 0.21) * 0.3) * Math.min(W * 0.3, 340);
         ty += roam * (1 - near) * (roamY(t * 0.12) * 0.7 + Math.sin(t * 0.17) * 0.3) * H * 0.22;
+        // still + inside a black gap → slow side-to-side journey, sometimes out of the screen on the left and back
+        const idleInGap = roam > 0.5 && near > 0.6;
+        if (!idleInGap) { if (mode !== 'follow') mode = 'follow'; }
+        else if (mode === 'follow') { mode = 'wander'; idleX = px; nextExit = t + 14 + Math.random() * 8; }
+        if (mode !== 'follow') {
+          const span = Math.min(W * 0.34, 380), maxV = W < 760 ? 28 : 45;   // px per second – slow
+          let goal = W / 2 + (roamX(t * 0.09) * 0.6 + Math.sin(t * 0.23) * 0.4) * span;
+          if (mode === 'wander' && t > nextExit) mode = 'exit';
+          if (mode === 'exit') { goal = -fw * 1.3; if (px < -fw * 0.75) { mode = 'out'; outUntil = t + 0.2 + Math.random() * 0.5; } }
+          if (mode === 'out') { goal = -fw * 1.3; alpha = Math.max(alpha - 0.03, 0); if (t > outUntil) mode = 'enter'; }
+          if (mode === 'enter') { goal = Math.min(W * 0.3, 240); if (Math.abs(px - goal) < 30) { mode = 'wander'; nextExit = t + 14 + Math.random() * 8; } }
+          const v = (mode === 'exit' || mode === 'enter') ? maxV * 1.8 : maxV;   // leaves and returns a bit quicker
+          idleX += Math.max(-v * dt, Math.min(v * dt, goal - idleX));
+          tx = tx + (idleX - tx) * roam;
+        }
         ty += lift(t * 0.15) * (W < 760 ? 10 : 24);
 
         // lazy, floating follow (critically damped spring – no sudden stops or jumps)
@@ -566,9 +590,12 @@
         const x = px + ox, y = py + oy;
         const rot = -18 + theta * 57.3 * 0.9 + vx * 0.04;   // tilts toward where it is moving
 
-        // never visible over text
-        if (hits(x, y, rad, (ds === 0 ? 12 : 22) + Math.abs(ds) * 4)) alpha = Math.max(alpha - 0.3, 0);
-        else alpha = Math.min(alpha + 0.018, 1);
+        // calm fade: the closer to text / a box, the more transparent – fully gone before touching.
+        // fades back in at the same calm pace. When the page moves fast it looks further ahead.
+        const FADE = W < 760 ? 26 : 40;
+        const free = clearance(x, y, rad) - Math.abs(ds) * 4 - 6;
+        const target = Math.min(Math.max(free / FADE, 0), 1);
+        alpha = Math.min(alpha + 0.018, target);
 
         f.style.transform = `translate(${(x - fw / 2).toFixed(1)}px, ${(y - fw / 2).toFixed(1)}px) rotate(${rot.toFixed(1)}deg)`;
         f.style.opacity = (MAX_OPACITY * alpha).toFixed(3);

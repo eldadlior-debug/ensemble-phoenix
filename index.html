@@ -152,25 +152,109 @@
     .hero { min-height: 70vh; }
     #shows-section { padding-top: 40px; }
 
-    /* ===== נוצה מרחפת + אבק (מאחורי כל התוכן) ===== */
-    #feather, #dust { position: fixed; pointer-events: none; z-index: -1; }
-    #dust { inset: 0; width: 100%; height: 100%; }
-    #feather { width: 190px; top: 0; left: 0; opacity: .4; will-change: transform; }
-    @media (min-width: 760px) { #feather { width: 300px; opacity: .55; } }
+
+    /* ================= שפת עיצוב (בהשראת אפליקציית הפולי, בכתום של פניקס) ================= */
+    :root {
+      --text: #F2EEE6; --muted: #a39d94;
+      --glass: rgba(255,255,255,.045); --glass-border: rgba(255,255,255,.09);
+      --ease: cubic-bezier(.22, .9, .25, 1);
+    }
+    body { -webkit-font-smoothing: antialiased; }
+    .services, .contact { background: transparent; }
+
+    /* 1. כרטיסי זכוכית */
+    .card {
+      background: linear-gradient(180deg, rgba(255,255,255,.05), rgba(255,255,255,.015));
+      border: 1px solid var(--glass-border);
+      -webkit-backdrop-filter: blur(16px); backdrop-filter: blur(16px);
+      transition: border-color .3s var(--ease);
+    }
+    .card:hover { transform: none; border-color: rgba(255,106,43,.4); }
+
+    /* 3. כפתור ראשי */
+    .btn, .contact-lines a.main {
+      background: linear-gradient(135deg, #ffc27a, var(--ember) 55%, #c2410c);
+      color: #1a0d06;
+      box-shadow: 0 10px 30px -8px rgba(255,106,43,.55), inset 0 1px 0 rgba(255,255,255,.45);
+      transition: transform .25s var(--ease), box-shadow .3s;
+    }
+    .btn:hover, .contact-lines a.main:hover { transform: translateY(-2px); color: #1a0d06; box-shadow: 0 16px 40px -8px rgba(255,106,43,.7), inset 0 1px 0 rgba(255,255,255,.45); }
+    .btn:active, .contact-lines a.main:active { transform: scale(.97); }
+    .contact-lines a:not(.main) { background: var(--glass); border-color: var(--glass-border); -webkit-backdrop-filter: blur(12px); backdrop-filter: blur(12px); }
+
+    /* 4. קו דק שנעלם בקצוות */
+    h2::after { width: 150px; height: 1px; border-radius: 0; margin-top: 14px;
+      background: linear-gradient(90deg, transparent, var(--ember), transparent); }
+
+    /* 5. וינייטה */
+    body::after { content: ""; position: fixed; inset: 0; pointer-events: none; z-index: 40;
+      background: radial-gradient(ellipse at center, transparent 55%, rgba(0,0,0,.3) 85%, rgba(0,0,0,.5) 100%); }
+    @media (max-width: 759px) { body::after { background: radial-gradient(ellipse at center, transparent 60%, rgba(0,0,0,.4) 100%); } }
+
+    /* 7. כניסה מדורגת של הבאנר */
+    .hero-content > * { opacity: 0; animation: rise 1.2s var(--ease) forwards; }
+    .hero-content > :nth-child(1) { animation-delay: .2s; }
+    .hero-content > :nth-child(2) { animation-delay: .45s; }
+    .hero-content > :nth-child(3) { animation-delay: .75s; }
+    .hero-content > :nth-child(4) { animation-delay: 1s; }
+    @keyframes rise { from { opacity: 0; transform: translateY(20px); } to { opacity: 1; transform: none; } }
+
+    /* 9. חלון קורות החיים */
+    .musician-dialog { position: fixed; border-radius: 18px;
+      background: linear-gradient(160deg, #1d1610, #0d0b0a);
+      border: 1px solid rgba(255,196,80,.55);
+      box-shadow: 0 0 0 1px rgba(255,196,80,.08), 0 30px 90px -30px rgba(255,196,80,.5), 0 0 60px -10px rgba(255,196,80,.2); }
+    .musician-dialog::backdrop { background: radial-gradient(ellipse 70% 55% at 50% 52%, rgba(255,196,80,.16), transparent 70%), rgba(0,0,0,.82); }
+    .musician-dialog .close { position: absolute; top: 12px; inset-inline-end: 12px; width: 52px; height: 52px; min-height: 0; padding: 0;
+      display: grid; place-items: center; border-radius: 50%; background: rgba(0,0,0,.45); color: var(--text);
+      border: 1px solid var(--glass-border); -webkit-backdrop-filter: blur(8px); backdrop-filter: blur(8px); transition: color .3s, border-color .3s; }
+    .musician-dialog .close:hover { color: var(--gold); border-color: rgba(255,196,80,.5); }
+    .musician-dialog .close svg { width: 22px; height: 22px; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; }
+
+    /* 10. כותרת שנושמת + פס אור */
+    .hero .hero-content > h1 { transform-origin: right center; animation: rise 1.2s var(--ease) .45s forwards, breathe 6s ease-in-out 1.7s infinite alternate; }
+    .hero h1 span {
+      background: linear-gradient(105deg, transparent 40%, rgba(255,255,255,.9) 50%, transparent 60%) no-repeat,
+                  linear-gradient(90deg, var(--gold), var(--ember));
+      background-size: 250% 100%, 100% 100%;
+      -webkit-background-clip: text; background-clip: text; color: transparent;
+      animation: glint 10s ease-in-out infinite;
+    }
+    @keyframes breathe { from { transform: scale(.985); } to { transform: scale(1.02); } }
+    @keyframes glint { 0%, 60% { background-position: 160% 0, 0 0; } 90%, 100% { background-position: -60% 0, 0 0; } }
+
+    /* 11. אבק ברוח */
+    #dust { position: fixed; inset: 0; width: 100%; height: 100%; pointer-events: none; z-index: -1; }
+
+    /* נוצה אחת שנופלת לאט עם הגלילה, בצד שמאל, מאחורי התוכן */
+    #fall-feather { position: fixed; top: 0; left: 0; width: 64px; opacity: .6; z-index: -1; pointer-events: none;
+      will-change: transform; filter: drop-shadow(0 0 10px rgba(255,150,60,.55)); visibility: hidden; }
+    @media (min-width: 760px) { #fall-feather { width: 90px; opacity: .85; } }
+    @media (prefers-reduced-motion: reduce) {
+      #fall-feather { display: none; }
+      .hero-content > *, .hero .hero-content > h1, .hero h1 span { animation: none; opacity: 1; transform: none; }
+      #dust { display: none; }
+    }
   </style>
 </head>
 <body>
   <canvas id="dust" aria-hidden="true"></canvas>
-  <img id="feather" src="images/feather.webp" alt="" aria-hidden="true">
+  <img id="fall-feather" src="images/feather.webp" alt="" aria-hidden="true">
 
   <section class="hero">
     <div class="hero-bg" id="hero-bg"></div>
-    <video class="hero-video" id="hero-video" autoplay muted loop playsinline preload="metadata"
+    <video class="hero-video" id="hero-idle" muted loop playsinline preload="auto" aria-hidden="true">
+      <source src="video/hero-idle-1280.webm" type="video/webm" media="(max-width: 900px)">
+      <source src="video/hero-idle-1280.mp4" type="video/mp4" media="(max-width: 900px)">
+      <source src="video/hero-idle-1920.webm" type="video/webm">
+      <source src="video/hero-idle-1920.mp4" type="video/mp4">
+    </video>
+    <video class="hero-video" id="hero-video" autoplay muted playsinline preload="auto"
            poster="video/hero-poster.jpg" aria-hidden="true">
-      <source src="video/hero-1280.webm" type="video/webm" media="(max-width: 900px)">
-      <source src="video/hero-1280.mp4" type="video/mp4" media="(max-width: 900px)">
-      <source src="video/hero-1920.webm" type="video/webm">
-      <source src="video/hero-1920.mp4" type="video/mp4">
+      <source src="video/hero-intro-1280.webm" type="video/webm" media="(max-width: 900px)">
+      <source src="video/hero-intro-1280.mp4" type="video/mp4" media="(max-width: 900px)">
+      <source src="video/hero-intro-1920.webm" type="video/webm">
+      <source src="video/hero-intro-1920.mp4" type="video/mp4">
     </video>
     <div class="wrap hero-content">
       <span class="kicker" id="hero-kicker"></span>
@@ -281,7 +365,7 @@
           $('musicians').querySelectorAll('.musician').forEach(btn => btn.addEventListener('click', () => {
             const m = mus[+btn.dataset.i];
             dlg.innerHTML = (m.image ? `<img src="${esc(rel(m.image))}" alt="${esc(m.name)}" style="object-position:${posOf(m)}">` : '') +
-              `<div class="body"><h3>${esc(m.name)}</h3><p>${esc(m.bio)}</p></div><button class="close" type="button">סגירה</button>`;
+              `<div class="body"><h3>${esc(m.name)}</h3><p>${esc(m.bio)}</p></div><button class="close" type="button" aria-label="סגירה"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button>`;
             dlg.querySelector('.close').addEventListener('click', () => dlg.close());
             dlg.showModal();
           }));
@@ -316,49 +400,80 @@
   </script>
 
   <script>
-    // נוצה שמרחפת לאט אחרי הגלילה, עם אבק עדין שנושר ממנה
     (function () {
-      const f = document.getElementById('feather'), cv = document.getElementById('dust');
-      const ctx = cv.getContext('2d');
-      const still = matchMedia('(prefers-reduced-motion: reduce)').matches;
-      let W, H, dpr, lag = 0, lastY = scrollY, t0 = performance.now();
-      const dust = [];
-      function size() {
-        dpr = Math.min(devicePixelRatio || 1, 2); W = innerWidth; H = innerHeight;
-        cv.width = W * dpr; cv.height = H * dpr; ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
-      }
-      size(); addEventListener('resize', size);
-      addEventListener('scroll', () => { lag += (scrollY - lastY) * 0.35; lastY = scrollY; }, { passive: true });
-      function frame(now) {
-        const t = (now - t0) / 1000, fw = f.offsetWidth;
-        lag *= 0.96; lag = Math.max(-H * .35, Math.min(H * .35, lag));
-        const x = W * 0.04 + Math.sin(t * 0.35) * W * 0.04;
-        const y = H * 0.38 + Math.sin(t * 0.5) * 18 - lag;
-        const r = -8 + Math.sin(t * 0.6) * 7 - lag * 0.02;
-        f.style.transform = `translate(${x}px, ${y}px) rotate(${r}deg)`;
-        // האבק יוצא מקצה הנוצה (החלק המוזהב למטה)
-        const ex = x + fw * 0.15, ey = y + fw * 0.88;
-        if (dust.length < 45 && Math.random() < 0.35)
-          dust.push({ x: ex + (Math.random() - .5) * 20, y: ey, vx: (Math.random() - .3) * .25, vy: Math.random() * .35 + .05, life: 1, s: Math.random() * 1.6 + .4 });
-        ctx.clearRect(0, 0, W, H);
-        for (let i = dust.length - 1; i >= 0; i--) {
-          const p = dust[i];
-          p.x += p.vx + Math.sin(t * 2 + i) * .1; p.y += p.vy - lag * 0.002; p.life -= 0.004;
-          if (p.life <= 0) { dust.splice(i, 1); continue; }
-          ctx.globalAlpha = p.life * 0.6;
-          ctx.fillStyle = i % 3 ? '#ffb547' : '#ff6a2b';
-          ctx.beginPath(); ctx.arc(p.x, p.y, p.s, 0, 6.283); ctx.fill();
-        }
-        requestAnimationFrame(frame);
-      }
-      if (still) { f.style.transform = `translate(${innerWidth * .04}px, ${innerHeight * .38}px) rotate(-8deg)`; }
-      else requestAnimationFrame(frame);
+      const intro = document.getElementById('hero-video'), idle = document.getElementById('hero-idle');
+      if (matchMedia('(prefers-reduced-motion: reduce)').matches) { intro.remove(); idle.remove(); return; }
+      // opening plays once, then the quiet loop continues from the exact same frame
+      intro.addEventListener('ended', () => {
+        idle.currentTime = 0;
+        idle.play().then(() => { intro.style.visibility = 'hidden'; }).catch(() => {});
+      });
     })();
   </script>
   <script>
-    if (matchMedia('(prefers-reduced-motion: reduce)').matches) {
-      const v = document.getElementById('hero-video'); if (v) v.remove();
-    }
+    // אבק כתום-זהב שמרחף ברוח לאורך כל הדף ומגיב בעדינות לגלילה
+    (function () {
+      if (matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+      const cv = document.getElementById('dust'), ctx = cv.getContext('2d');
+      let W, H, last = scrollY, push = 0; const P = [];
+      function make(x) {
+        return { x, y: Math.random() * H, r: Math.random() * 1.5 + .4, z: Math.random() * .7 + .3,
+                 vx: -(Math.random() * .25 + .08), ph: Math.random() * 6.28, c: Math.random() < .35 ? '255,106,43' : '255,190,110' };
+      }
+      function size() {
+        const d = Math.min(devicePixelRatio || 1, 2); W = innerWidth; H = innerHeight;
+        cv.width = W * d; cv.height = H * d; ctx.setTransform(d, 0, 0, d, 0, 0);
+        const want = W < 760 ? 38 : 70;
+        while (P.length < want) P.push(make(Math.random() * W));
+        P.length = want;
+      }
+      size(); addEventListener('resize', size);
+      addEventListener('scroll', () => { push += (scrollY - last); last = scrollY; }, { passive: true });
+      function frame(t) {
+        t /= 1000; push *= .9;
+        ctx.clearRect(0, 0, W, H);
+        for (const p of P) {
+          p.x += p.vx * p.z + Math.sin(t * .4 + p.ph) * .08;
+          p.y += Math.sin(t * .6 + p.ph) * .12 * p.z - push * .04 * p.z;
+          if (p.x < -10) p.x = W + 10; if (p.x > W + 10) p.x = -10;
+          if (p.y < -10) p.y = H + 10; if (p.y > H + 10) p.y = -10;
+          const a = (.25 + .35 * (Math.sin(t * 1.3 + p.ph) * .5 + .5)) * p.z;
+          ctx.fillStyle = `rgba(${p.c},${a})`;
+          ctx.beginPath(); ctx.arc(p.x, p.y, p.r * p.z, 0, 6.283); ctx.fill();
+        }
+        requestAnimationFrame(frame);
+      }
+      requestAnimationFrame(frame);
+    })();
+  </script>
+  <script>
+    // נוצה שמתחילה בתחתית הבאנר ונופלת לאט עד סוף הדף, באיחור רך אחרי הגלילה
+    (function () {
+      const f = document.getElementById('fall-feather');
+      if (matchMedia('(prefers-reduced-motion: reduce)').matches || !f) return;
+      const hero = document.querySelector('.hero');
+      let cur = null;
+      function frame(now) {
+        const t = now / 1000, H = innerHeight, W = innerWidth;
+        const docH = document.documentElement.scrollHeight;
+        const maxScroll = Math.max(docH - H, 1);
+        const p = Math.min(Math.max(scrollY / maxScroll, 0), 1);
+        const startY = hero.offsetTop + hero.offsetHeight + 30;
+        const endY = docH - f.offsetHeight - 40;
+        const target = startY + (endY - startY) * p;          // place on the page
+        cur = cur === null ? target : cur + (target - cur) * 0.05;  // soft lag behind the scroll
+        const margin = Math.max((W - Math.min(1100, W * 0.92)) / 2, 0);
+        const fw = f.offsetWidth;
+        // wide screens: in the empty left margin. narrow screens: peeks in from the left edge
+        const base = margin >= fw + 30 ? (margin - fw) / 2 : -fw * 0.3;
+        const x = base + Math.sin(t * 0.7) * 8 + Math.sin(cur / 260) * 12;  // gentle side-to-side
+        const r = Math.sin(t * 0.55) * 7 + Math.sin(cur / 320) * 6;                              // about ±13°
+        f.style.transform = `translate(${x}px, ${cur - scrollY}px) rotate(${r}deg)`;
+        f.style.visibility = 'visible';
+        requestAnimationFrame(frame);
+      }
+      requestAnimationFrame(frame);
+    })();
   </script>
 </body>
 </html>

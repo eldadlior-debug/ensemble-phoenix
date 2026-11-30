@@ -264,16 +264,16 @@
       #dust { display: none; }
     }
 
-    /* ===== תאורה צהובה אחורית במעבר עכבר: רק הזוהר שמאחורי המשבצת, נוטה לצד של העכבר ===== */
-    .card, .musician, .gallery figure { position: relative; isolation: isolate;
-      transition: box-shadow .35s var(--ease), border-color .35s var(--ease); }
+    /* ===== זוהר צהוב רך מאחורי המשבצת במעבר עכבר (בהשראת אפליקציית הפולי) =====
+       --gl = עוצמה (0..1), --dx/--dy = כיוון העכבר; מתעדכנים בהדרגה מה-JS */
+    .card, .musician, .gallery figure { position: relative; isolation: isolate; --gl: 0; --dx: 0; --dy: 0; }
     .musician-name { z-index: 2; }
-    .card.lit, .musician.lit, .gallery figure.lit {
-        border-color: rgba(255,196,80,.55);
-        box-shadow: calc(var(--dx, 0) * 20px) calc(var(--dy, 0) * 20px) 50px -10px rgba(255,196,80,.6),
-                    0 0 0 1px rgba(255,196,80,.35), 0 0 34px -6px rgba(255,190,70,.35);
+    .card.glow, .musician.glow, .gallery figure.glow {
+      box-shadow:
+        calc(var(--dx) * 16px) calc(var(--dy) * 12px + 22px) 70px -26px rgba(255,196,80, calc(.42 * var(--gl))),
+        calc(var(--dx) * 6px)  calc(var(--dy) * 6px) 40px -14px rgba(255,190,70, calc(.22 * var(--gl))),
+        0 0 0 1px rgba(255,196,80, calc(.22 * var(--gl)));
     }
-    @media (prefers-reduced-motion: reduce) { .card, .musician, .gallery figure { transition: none; } }
   </style>
 </head>
 <body>
@@ -620,24 +620,43 @@
     })();
   </script>
   <script>
-    // glow behind clickable tiles that leans toward the mouse (mouse/trackpad, including iPad with a mouse)
+    // soft glow behind clickable tiles; it follows the mouse smoothly (with a little lag), not stuck to the edges.
+    // works with a mouse or trackpad, also on an iPad; not with a finger.
     (function () {
       const SEL = '.card, .musician, .gallery figure';
-      let cur = null;
+      const still = matchMedia('(prefers-reduced-motion: reduce)').matches;
+      const state = new Map();   // tile -> {gl, dx, dy, tgl, tdx, tdy}
+      let hovered = null, running = false;
+      function st(tile) { if (!state.has(tile)) state.set(tile, { gl: 0, dx: 0, dy: 0, tgl: 0, tdx: 0, tdy: 0 }); return state.get(tile); }
+      function loop() {
+        running = false;
+        for (const [tile, s] of state) {
+          const k = still ? 1 : 0.09;               // easing: the light drifts toward the mouse
+          s.gl += (s.tgl - s.gl) * (still ? 1 : 0.07);
+          s.dx += (s.tdx - s.dx) * k;  s.dy += (s.tdy - s.dy) * k;
+          tile.style.setProperty('--gl', s.gl.toFixed(3));
+          tile.style.setProperty('--dx', s.dx.toFixed(3));
+          tile.style.setProperty('--dy', s.dy.toFixed(3));
+          tile.classList.toggle('glow', s.gl > 0.005);
+          if (Math.abs(s.tgl - s.gl) > 0.003 || Math.abs(s.tdx - s.dx) > 0.003 || Math.abs(s.tdy - s.dy) > 0.003) running = true;
+          else if (s.tgl === 0) { state.delete(tile); tile.classList.remove('glow'); }
+        }
+        if (running) requestAnimationFrame(loop);
+      }
+      function kick() { if (!running) { running = true; requestAnimationFrame(loop); } }
       document.addEventListener('pointermove', e => {
-        if (e.pointerType === 'touch') return;            // mouse / trackpad only (also an iPad with a mouse)
+        if (e.pointerType === 'touch') return;
         const tile = e.target.closest && e.target.closest(SEL);
-        if (cur && cur !== tile) { cur.classList.remove('lit'); cur = null; }
-        if (!tile) return;
-        const r = tile.getBoundingClientRect();
-        const fx = (e.clientX - r.left) / r.width, fy = (e.clientY - r.top) / r.height;
-        tile.style.setProperty('--mx', (fx * 100).toFixed(1) + '%');
-        tile.style.setProperty('--my', (fy * 100).toFixed(1) + '%');
-        tile.style.setProperty('--dx', ((fx - 0.5) * 2).toFixed(2));   // glow leans toward the mouse
-        tile.style.setProperty('--dy', ((fy - 0.5) * 2).toFixed(2));
-        if (cur !== tile) { tile.classList.add('lit'); cur = tile; }
+        if (hovered && hovered !== tile) { st(hovered).tgl = 0; hovered = null; }
+        if (tile) {
+          const r = tile.getBoundingClientRect(), s = st(tile);
+          // direction from the centre, softened so it never snaps to a corner
+          const fx = (e.clientX - r.left) / r.width - 0.5, fy = (e.clientY - r.top) / r.height - 0.5;
+          s.tdx = Math.tanh(fx * 2.2); s.tdy = Math.tanh(fy * 2.2); s.tgl = 1; hovered = tile;
+        }
+        kick();
       }, { passive: true });
-      document.addEventListener('pointerleave', () => { if (cur) { cur.classList.remove('lit'); cur = null; } });
+      document.documentElement.addEventListener('pointerleave', () => { if (hovered) { st(hovered).tgl = 0; hovered = null; kick(); } });
     })();
   </script>
 </body>

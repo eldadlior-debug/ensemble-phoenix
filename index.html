@@ -212,7 +212,15 @@
     .musician-dialog .close svg { width: 22px; height: 22px; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; }
 
     /* 10. כותרת שנושמת + פס אור */
-    .hero .hero-content > h1 { transform-origin: right center; animation: rise 1.2s var(--ease) .45s forwards, breathe 6s ease-in-out 1.7s infinite alternate; }
+    /* הכותרת ותת-הכותרת כבלוק אחד: תת-הכותרת והקו ממורכזים מתחת לכותרת */
+    .hero-content > .title-block { display: flex; flex-direction: column; align-items: center; width: fit-content; max-width: 100%;
+      margin-bottom: 36px; opacity: 1; animation: none; }
+    .title-block > h1 { opacity: 0; animation: rise 1.2s var(--ease) .45s forwards; }
+    .title-block > h1::after { content: ""; display: block; width: 170px; height: 1px; margin: 26px auto 22px;
+      background: linear-gradient(90deg, transparent, #ffc66b, transparent); }
+    .hero .title-block > p { margin: 0; text-align: center; color: #efe3cf; font-size: 1.5rem;
+      opacity: 0; animation: rise 1.2s var(--ease) .75s forwards; }
+    .hero-content > :nth-child(3) { animation-delay: 1s; }
     .hero h1 span {
       background: linear-gradient(105deg, transparent 40%, rgba(255,255,255,.9) 50%, transparent 60%) no-repeat,
                   linear-gradient(90deg, var(--gold), var(--ember));
@@ -220,16 +228,18 @@
       -webkit-background-clip: text; background-clip: text; color: transparent;
       animation: glint 10s ease-in-out infinite;
     }
-    @keyframes breathe { from { transform: scale(.985); } to { transform: scale(1.02); } }
     @keyframes glint { 0%, 60% { background-position: 160% 0, 0 0; } 90%, 100% { background-position: -60% 0, 0 0; } }
 
     /* 11. אבק ברוח */
     #dust { position: fixed; inset: 0; width: 100%; height: 100%; pointer-events: none; z-index: -1; }
 
     /* נוצה אחת שנופלת לאט עם הגלילה, בצד שמאל, מאחורי התוכן */
-    #fall-feather { position: fixed; top: 0; left: 0; width: 64px; opacity: .6; z-index: -1; pointer-events: none;
-      will-change: transform; filter: drop-shadow(0 0 10px rgba(255,150,60,.55)); visibility: hidden; }
-    @media (min-width: 760px) { #fall-feather { width: 90px; opacity: .85; } }
+    #fall-feather { position: fixed; top: 0; left: 0; width: 80px; opacity: 0; z-index: -1; pointer-events: none;
+      will-change: transform, opacity; filter: drop-shadow(0 0 8px rgba(255,150,60,.4)); display: none; }
+    @media (min-width: 760px) {
+      #fall-feather { display: block; }
+      .wrap { width: min(1100px, 86%); }   /* leaves a free side margin for the feather */
+    }
 
     /* כפתור "להזמנת מופע" בבאנר: ממשיך את ההתבהרות של הכותרת לצהוב-זהב בהיר */
     #hero-btn {
@@ -251,7 +261,7 @@
     .kicker[hidden] { display: none; }
     @media (prefers-reduced-motion: reduce) {
       #fall-feather { display: none; }
-      .hero-content > *, .hero .hero-content > h1, .hero h1 span { animation: none; opacity: 1; transform: none; }
+      .hero-content > *, .title-block > h1, .hero .title-block > p, .hero h1 span { animation: none; opacity: 1; transform: none; }
       #dust { display: none; }
     }
   </style>
@@ -277,8 +287,10 @@
     </video>
     <div class="wrap hero-content">
       <span class="kicker" id="hero-kicker"></span>
-      <h1><span id="hero-title"></span></h1>
-      <p id="hero-subtitle"></p>
+      <div class="title-block">
+        <h1><span id="hero-title"></span></h1>
+        <p id="hero-subtitle"></p>
+      </div>
       <a class="btn" id="hero-btn" href="#contact"></a>
     </div>
   </section>
@@ -467,29 +479,36 @@
     })();
   </script>
   <script>
-    // נוצה שמתחילה בתחתית הבאנר ונופלת לאט עד סוף הדף, באיחור רך אחרי הגלילה
+    // נוצה אחת שנופלת לאט עם הגלילה. נשארת רק בשוליים הריקים (אף פעם לא מתחת לטקסט),
+    // ומדי פעם עוברת לצד השני: נעלמת בעדינות בצד אחד ומופיעה בצד השני.
     (function () {
       const f = document.getElementById('fall-feather');
-      if (matchMedia('(prefers-reduced-motion: reduce)').matches || !f) return;
-      const hero = document.querySelector('.hero');
-      let cur = null;
+      if (!f || matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+      const hero = document.querySelector('.hero'), col = document.querySelector('#shows-section .wrap');
+      const MAX_OPACITY = 0.5;
+      let cur = null, shown = 0, alpha = 0;
       function frame(now) {
         const t = now / 1000, H = innerHeight, W = innerWidth;
+        if (getComputedStyle(f).display === 'none') { requestAnimationFrame(frame); return; }
+        const r = col.getBoundingClientRect();
+        const margin = Math.min(r.left, W - r.right);              // free space beside the text column
+        const fw = Math.min(90, margin - 28);                      // feather must fit inside it (with room to sway)
         const docH = document.documentElement.scrollHeight;
-        const maxScroll = Math.max(docH - H, 1);
-        const p = Math.min(Math.max(scrollY / maxScroll, 0), 1);
-        const startY = hero.offsetTop + hero.offsetHeight + 30;
-        const endY = docH - f.offsetHeight - 40;
-        const target = startY + (endY - startY) * p;          // place on the page
+        const p = Math.min(Math.max(scrollY / Math.max(docH - H, 1), 0), 1);
+        const startY = hero.offsetTop + hero.offsetHeight + 30, endY = docH - 160;
+        const target = startY + (endY - startY) * p;
         cur = cur === null ? target : cur + (target - cur) * 0.05;  // soft lag behind the scroll
-        const margin = Math.max((W - Math.min(1100, W * 0.92)) / 2, 0);
-        const fw = f.offsetWidth;
-        // wide screens: in the empty left margin. narrow screens: peeks in from the left edge
-        const base = margin >= fw + 30 ? (margin - fw) / 2 : -fw * 0.3;
-        const x = base + Math.sin(t * 0.7) * 8 + Math.sin(cur / 260) * 12;  // gentle side-to-side
-        const r = Math.sin(t * 0.55) * 7 + Math.sin(cur / 320) * 6;                              // about ±13°
-        f.style.transform = `translate(${x}px, ${cur - scrollY}px) rotate(${r}deg)`;
-        f.style.visibility = 'visible';
+        const want = Math.floor((cur - startY) / 1300) % 2;          // switches side every ~1300px of fall
+        if (fw < 36) { alpha = Math.max(alpha - 0.05, 0); }         // no room: fade away
+        else if (want !== shown) { alpha -= 0.025; if (alpha <= 0) { alpha = 0; shown = want; } }
+        else { alpha = Math.min(alpha + 0.015, 1); }
+        f.style.width = Math.max(fw, 36) + 'px';
+        const room = Math.max((margin - fw) / 2 - 6, 0);
+        const sway = Math.sin(t * 0.7) * Math.min(8, room) + Math.sin(cur / 260) * Math.min(6, room);
+        const x = (shown === 0 ? (margin - fw) / 2 : W - margin + (margin - fw) / 2) + sway;
+        const rot = (Math.sin(t * 0.55) * 7 + Math.sin(cur / 320) * 5) * (shown === 0 ? 1 : -1);
+        f.style.transform = `translate(${x}px, ${cur - scrollY}px) rotate(${rot}deg) scaleX(${shown === 0 ? 1 : -1})`;
+        f.style.opacity = (MAX_OPACITY * alpha).toFixed(3);
         requestAnimationFrame(frame);
       }
       requestAnimationFrame(frame);

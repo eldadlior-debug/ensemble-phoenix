@@ -68,6 +68,21 @@ collections:
               - { name: "name", label: "שם", widget: "string" }
               - { name: "image", label: "תמונה", widget: "image", required: false }
               - { name: "bio", label: "קורות חיים קצרים", widget: "text" }
+              - name: "crop"
+                label: "איזה חלק של התמונה יופיע"
+                widget: "select"
+                required: false
+                default: "center"
+                options:
+                  - { label: "מרכז", value: "center" }
+                  - { label: "למעלה", value: "top" }
+                  - { label: "למטה", value: "bottom" }
+                  - { label: "משמאל", value: "left" }
+                  - { label: "מימין", value: "right" }
+                  - { label: "למעלה משמאל", value: "top-left" }
+                  - { label: "למעלה מימין", value: "top-right" }
+                  - { label: "למטה משמאל", value: "bottom-left" }
+                  - { label: "למטה מימין", value: "bottom-right" }
 
           - { name: "services_title", label: "כותרת – מה אנחנו מציעים", widget: "string" }
           - name: "services"

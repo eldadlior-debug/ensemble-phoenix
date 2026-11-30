@@ -205,7 +205,9 @@
     // כל הטקסטים והתמונות נטענים מהקובץ content/home.json
     // שאותו עורכים דרך פאנל הניהול בכתובת /admin
     const $ = (id) => document.getElementById(id);
-    const rel = (p) => String(p || '').replace(/^\/+/, '');
+    const POS = { center: '50% 50%', top: '50% 0%', bottom: '50% 100%', left: '0% 50%', right: '100% 50%', 'top-left': '0% 0%', 'top-right': '100% 0%', 'bottom-left': '0% 100%', 'bottom-right': '100% 100%' };
+        const posOf = (m) => POS[m.crop] || POS.center;
+        const rel = (p) => String(p || '').replace(/^\/+/, '');
         const esc = (s) => String(s ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 
     fetch('content/home.json', { cache: 'no-store' })
@@ -240,7 +242,7 @@
         if (mus.length) {
           $('musicians-title').textContent = d.musicians_title || 'נגני ההרכב';
           $('musicians').innerHTML = mus.map((m, i) =>
-            `<button class="musician" type="button" data-i="${i}">${m.image ? `<img src="${esc(rel(m.image))}" alt="" loading="lazy">` : '<span class="musician-noimg"></span>'}<span class="musician-name">${esc(m.name)}</span></button>`).join('');
+            `<button class="musician" type="button" data-i="${i}">${m.image ? `<img src="${esc(rel(m.image))}" alt="" loading="lazy" style="object-position:${posOf(m)}">` : '<span class="musician-noimg"></span>'}<span class="musician-name">${esc(m.name)}</span></button>`).join('');
           $('musicians-section').hidden = false;
           const dlg = document.createElement('dialog');
           dlg.className = 'musician-dialog';
@@ -248,7 +250,7 @@
           dlg.addEventListener('click', e => { if (e.target === dlg) dlg.close(); });
           $('musicians').querySelectorAll('.musician').forEach(btn => btn.addEventListener('click', () => {
             const m = mus[+btn.dataset.i];
-            dlg.innerHTML = (m.image ? `<img src="${esc(rel(m.image))}" alt="${esc(m.name)}">` : '') +
+            dlg.innerHTML = (m.image ? `<img src="${esc(rel(m.image))}" alt="${esc(m.name)}" style="object-position:${posOf(m)}">` : '') +
               `<div class="body"><h3>${esc(m.name)}</h3><p>${esc(m.bio)}</p></div><button class="close" type="button">סגירה</button>`;
             dlg.querySelector('.close').addEventListener('click', () => dlg.close());
             dlg.showModal();

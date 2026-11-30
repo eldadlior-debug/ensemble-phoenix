@@ -238,6 +238,16 @@
       box-shadow: 0 10px 30px -8px rgba(255,200,90,.55), inset 0 1px 0 rgba(255,255,255,.7);
     }
     #hero-btn:hover { color: #2a1606; box-shadow: 0 16px 40px -8px rgba(255,205,100,.7), inset 0 1px 0 rgba(255,255,255,.7); }
+
+    /* כפתור וואטסאפ: ירוק-זית עדין שמשתלב עם הכתום והצהוב */
+    .contact-lines a.main.wa {
+      display: inline-flex; align-items: center; gap: 8px;
+      background: linear-gradient(135deg, #f1f3cf, #d6dc9a 50%, #b5bf72);
+      color: #232a0e;
+      box-shadow: 0 10px 30px -8px rgba(190,200,110,.45), inset 0 1px 0 rgba(255,255,255,.7);
+    }
+    .contact-lines a.main.wa:hover { color: #232a0e; box-shadow: 0 16px 40px -8px rgba(200,210,120,.6), inset 0 1px 0 rgba(255,255,255,.7); }
+    .wa-ico { width: 20px; height: 20px; fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linejoin: round; }
     @media (prefers-reduced-motion: reduce) {
       #fall-feather { display: none; }
       .hero-content > *, .hero .hero-content > h1, .hero h1 span { animation: none; opacity: 1; transform: none; }
@@ -397,7 +407,7 @@
         $('contact-title').textContent = c.title;
         $('contact-text').textContent = c.text;
         $('contact-lines').innerHTML = [
-          c.whatsapp && `<a class="main" href="https://wa.me/${esc(c.whatsapp)}" target="_blank">💬 ${esc(c.whatsapp_button || 'שלחו וואטסאפ')}</a>`,
+          c.whatsapp && `<a class="main wa" href="https://wa.me/${esc(c.whatsapp)}" target="_blank" rel="noopener"><svg class="wa-ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20l1.3-3.9A8 8 0 1 1 8 19.1L4 20z"/><path d="M9 9.5c.3 1.6 1.9 3.5 3.8 4.4l1.3-1.1 1.9.8c-.2 1.2-1.1 1.9-2.3 1.7-2.8-.5-5.3-3-5.8-5.8-.2-1.2.5-2.1 1.7-2.3l.8 1.9L9 9.5z"/></svg>${esc(c.whatsapp_button || 'שלחו וואטסאפ')}</a>`,
           c.phone && `<a href="tel:${esc(c.phone)}">📞 ${esc(c.phone)}</a>`,
           
           c.email && `<a href="mailto:${esc(c.email)}">✉️ ${esc(c.email)}</a>`

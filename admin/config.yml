@@ -38,9 +38,11 @@ collections:
             label: "הופעות"
             label_singular: "הופעה"
             widget: "list"
-            summary: "{{date}} – {{title}}"
+            summary: "{{title}}"
             fields:
-              - { name: "date", label: "תאריך", widget: "datetime", time_format: false, format: "YYYY-MM-DD" }
+              - { name: "day", label: "יום", widget: "select", options: ["01", "02", "03", "04", "05", "06", "07", "08", "09", "10", "11", "12", "13", "14", "15", "16", "17", "18", "19", "20", "21", "22", "23", "24", "25", "26", "27", "28", "29", "30", "31"] }
+              - { name: "month", label: "חודש", widget: "select", options: [{ label: "ינואר", value: "01" }, { label: "פברואר", value: "02" }, { label: "מרץ", value: "03" }, { label: "אפריל", value: "04" }, { label: "מאי", value: "05" }, { label: "יוני", value: "06" }, { label: "יולי", value: "07" }, { label: "אוגוסט", value: "08" }, { label: "ספטמבר", value: "09" }, { label: "אוקטובר", value: "10" }, { label: "נובמבר", value: "11" }, { label: "דצמבר", value: "12" }] }
+              - { name: "year", label: "שנה", widget: "select", options: ["2026", "2027", "2028"] }
               - { name: "time", label: "שעה (למשל 20:30)", widget: "string", required: false }
               - { name: "title", label: "שם ההופעה", widget: "string" }
               - { name: "venue", label: "מקום", widget: "string", required: false }

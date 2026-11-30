@@ -213,7 +213,8 @@
         const months = ['ינואר','פברואר','מרץ','אפריל','מאי','יוני','יולי','אוגוסט','ספטמבר','אוקטובר','נובמבר','דצמבר'];
         const days = ['ראשון','שני','שלישי','רביעי','חמישי','שישי','שבת'];
         $('shows-title').textContent = d.shows_title;
-        const shows = (d.shows || []).filter(s => s.date).sort((a, b) => String(a.date).localeCompare(String(b.date)));
+        const shows = (d.shows || []).map(s => ({ ...s, date: s.year && s.month && s.day ? `${s.year}-${s.month}-${s.day}` : s.date }))
+        .filter(s => s.date).sort((a, b) => String(a.date).localeCompare(String(b.date)));
         $('shows').innerHTML = shows.map(s => {
           const dt = new Date(String(s.date).slice(0,10) + 'T00:00');
           const where = [s.venue, s.city].filter(Boolean).map(esc).join(', ');

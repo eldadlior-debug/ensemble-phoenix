@@ -18,7 +18,10 @@
       "venue": "דיזינגוף 164",
       "city": "תל אביב",
       "ticket_link": "",
-      "ticket_text": "לכרטיסים"
+      "ticket_text": "לכרטיסים",
+      "year": "2026",
+      "month": "11",
+      "day": "16"
     },
     {
       "date": "2027-01-08",
@@ -27,7 +30,10 @@
       "venue": "שם המקום",
       "city": "נתניה",
       "ticket_link": "",
-      "ticket_text": "לכרטיסים"
+      "ticket_text": "לכרטיסים",
+      "year": "2027",
+      "month": "01",
+      "day": "08"
     }
   ],
   "about": {

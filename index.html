@@ -50,12 +50,11 @@
     }
     .hero-bg {
       position: absolute; inset: 0; background-size: cover; background-position: center;
-      filter: brightness(.55);
+      filter: brightness(.9);
     }
     .hero::after {
       content: ""; position: absolute; inset: 0;
-      background: linear-gradient(0deg, var(--bg) 0%, transparent 55%),
-                  radial-gradient(circle at 70% 80%, rgba(255,106,43,.35), transparent 60%);
+      background: linear-gradient(0deg, var(--bg) 0%, transparent 45%);
     }
     .hero-content { position: relative; z-index: 1; max-width: 680px; }
     .kicker {
@@ -68,6 +67,7 @@
       -webkit-background-clip: text; background-clip: text; color: transparent;
     }
     .hero p { font-size: 1.25rem; color: var(--muted); margin: 18px 0 32px; }
+    .hero-content { text-shadow: 0 1px 14px rgba(0,0,0,.75); }
     .btn {
       display: inline-block; text-decoration: none; font-weight: 700;
       background: linear-gradient(90deg, var(--gold), var(--ember)); color: #1b0f08;

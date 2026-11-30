@@ -266,9 +266,9 @@
 
     /* ===== זוהר צהוב רך מאחורי המשבצת במעבר עכבר (בהשראת אפליקציית הפולי) =====
        --gl = עוצמה (0..1), --dx/--dy = כיוון העכבר; מתעדכנים בהדרגה מה-JS */
-    .card, .musician, .gallery figure { position: relative; isolation: isolate; --gl: 0; --dx: 0; --dy: 0; }
+    .card, .musician, .gallery figure, .contact-lines a { position: relative; isolation: isolate; --gl: 0; --dx: 0; --dy: 0; }
     .musician-name { z-index: 2; }
-    .card.glow, .musician.glow, .gallery figure.glow {
+    .card.glow, .musician.glow, .gallery figure.glow, .contact-lines a.glow {
       box-shadow:
         calc(var(--dx) * 16px) calc(var(--dy) * 12px + 22px) 70px -26px rgba(255,196,80, calc(.42 * var(--gl))),
         calc(var(--dx) * 6px)  calc(var(--dy) * 6px) 40px -14px rgba(255,190,70, calc(.22 * var(--gl))),
@@ -623,7 +623,7 @@
     // soft glow behind clickable tiles; it follows the mouse smoothly (with a little lag), not stuck to the edges.
     // works with a mouse or trackpad, also on an iPad; not with a finger.
     (function () {
-      const SEL = '.card, .musician, .gallery figure';
+      const SEL = '.card, .musician, .gallery figure, .contact-lines a';
       const still = matchMedia('(prefers-reduced-motion: reduce)').matches;
       const state = new Map();   // tile -> {gl, dx, dy, tgl, tdx, tdy}
       let hovered = null, running = false;

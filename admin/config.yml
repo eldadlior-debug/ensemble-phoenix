@@ -22,15 +22,31 @@ collections:
           - { name: "site_title", label: "כותרת הלשונית בדפדפן", widget: "string" }
 
           - name: "hero"
-            label: "חלק עליון (באנר)"
+            label: "באנר עליון"
             widget: "object"
             fields:
-              - { name: "kicker", label: "תגית קטנה מעל הכותרת", widget: "string" }
-              - { name: "title", label: "כותרת ראשית", widget: "string" }
-              - { name: "subtitle", label: "משפט משנה", widget: "text" }
-              - { name: "image", label: "תמונת רקע", widget: "image" }
-              - { name: "button_text", label: "טקסט הכפתור", widget: "string" }
-              - { name: "button_link", label: "קישור הכפתור", widget: "string", default: "#contact" }
+              - { name: "title", label: "השם הגדול", widget: "string" }
+              - { name: "subtitle", label: "שורה מתחת לשם", widget: "string" }
+              - { name: "rhythm", label: "תבנית הקצב (16 תווים: x = מכה, נקודה = שקט)", widget: "string", hint: "לדוגמה: x..x..x.x.x.x..x" }
+              - { name: "rhythm_button", label: "טקסט כפתור הקצב", widget: "string" }
+              - { name: "button_text", label: "טקסט כפתור ההזמנה", widget: "string" }
+              - { name: "button_link", label: "קישור כפתור ההזמנה", widget: "string", default: "#contact" }
+
+          - { name: "shows_title", label: "כותרת – הופעות", widget: "string" }
+          - { name: "shows_empty", label: "טקסט כשאין הופעות", widget: "text" }
+          - name: "shows"
+            label: "הופעות"
+            label_singular: "הופעה"
+            widget: "list"
+            summary: "{{date}} – {{title}}"
+            fields:
+              - { name: "date", label: "תאריך", widget: "datetime", time_format: false, format: "YYYY-MM-DD" }
+              - { name: "time", label: "שעה (למשל 20:30)", widget: "string", required: false }
+              - { name: "title", label: "שם ההופעה", widget: "string" }
+              - { name: "venue", label: "מקום", widget: "string", required: false }
+              - { name: "city", label: "עיר", widget: "string", required: false }
+              - { name: "ticket_link", label: "קישור לכרטיסים (לא חובה)", widget: "string", required: false }
+              - { name: "ticket_text", label: "טקסט כפתור הכרטיסים", widget: "string", required: false, default: "לכרטיסים" }
 
           - name: "about"
             label: "מי אנחנו"
@@ -38,12 +54,21 @@ collections:
             fields:
               - { name: "title", label: "כותרת", widget: "string" }
               - { name: "text", label: "טקסט", widget: "text" }
-              - { name: "image", label: "תמונה", widget: "image" }
+              - { name: "image", label: "תמונה (לא חובה)", widget: "image", required: false }
 
-          - { name: "services_title", label: "כותרת – מה אנחנו מציעים", widget: "string" }
+          - { name: "services_title", label: "כותרת – סוגי אירועים", widget: "string" }
           - name: "services"
-            label: "כרטיסים – מה אנחנו מציעים"
-            label_singular: "כרטיס"
+            label: "סוגי אירועים"
+            label_singular: "סוג אירוע"
+            widget: "list"
+            fields:
+              - { name: "title", label: "כותרת", widget: "string" }
+              - { name: "text", label: "תיאור", widget: "text" }
+
+          - { name: "steps_title", label: "כותרת – איך מזמינים", widget: "string" }
+          - name: "steps"
+            label: "שלבי ההזמנה"
+            label_singular: "שלב"
             widget: "list"
             fields:
               - { name: "title", label: "כותרת", widget: "string" }
@@ -51,9 +76,10 @@ collections:
 
           - { name: "gallery_title", label: "כותרת הגלריה", widget: "string" }
           - name: "gallery"
-            label: "תמונות בגלריה"
+            label: "תמונות בגלריה (הגלריה מופיעה רק כשיש תמונות)"
             label_singular: "תמונה"
             widget: "list"
+            required: false
             fields:
               - { name: "image", label: "תמונה", widget: "image" }
               - { name: "caption", label: "כיתוב", widget: "string", required: false }
@@ -64,9 +90,9 @@ collections:
             fields:
               - { name: "title", label: "כותרת", widget: "string" }
               - { name: "text", label: "טקסט", widget: "text" }
-              - { name: "phone", label: "טלפון", widget: "string", required: false }
-              - { name: "email", label: "אימייל", widget: "string", required: false }
               - { name: "whatsapp", label: "וואטסאפ (מספר בפורמט 9725...)", widget: "string", required: false }
               - { name: "whatsapp_button", label: "טקסט כפתור הוואטסאפ", widget: "string", required: false }
+              - { name: "phone", label: "טלפון", widget: "string", required: false }
+              - { name: "email", label: "אימייל", widget: "string", required: false }
 
           - { name: "footer_text", label: "טקסט בתחתית", widget: "string" }

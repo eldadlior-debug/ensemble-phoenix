@@ -1,0 +1,232 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>אנסמבל פניקס</title>
+  <meta name="description" content="אנסמבל פניקס – מופעים וסדנאות כלי הקשה">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Rubik:wght@400;500;700;900&display=swap" rel="stylesheet">
+  <!-- נדרש כדי שקישור ההזמנה לפאנל הניהול יעבוד -->
+  <script src="https://identity.netlify.com/v1/netlify-identity-widget.js"></script>
+  <style>
+    :root {
+      --bg: #14100e;
+      --bg-2: #1f1814;
+      --ember: #ff6a2b;
+      --gold: #ffb547;
+      --text: #f6ede6;
+      --muted: #c3b2a6;
+      --radius: 18px;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+    body {
+      font-family: 'Rubik', system-ui, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.7;
+      font-size: 18px;
+    }
+    img { max-width: 100%; display: block; }
+    a { color: inherit; }
+    .wrap { width: min(1100px, 92%); margin-inline: auto; }
+    section { padding: 90px 0; }
+    h2 {
+      font-size: clamp(1.8rem, 4vw, 2.6rem);
+      font-weight: 900;
+      margin-bottom: 28px;
+    }
+    h2::after {
+      content: ""; display: block; width: 60px; height: 4px; margin-top: 10px;
+      background: linear-gradient(90deg, var(--gold), var(--ember)); border-radius: 4px;
+    }
+
+    /* HERO */
+    .hero {
+      position: relative; min-height: 92vh; display: flex; align-items: center;
+      overflow: hidden; padding: 0;
+    }
+    .hero-bg {
+      position: absolute; inset: 0; background-size: cover; background-position: center;
+      filter: brightness(.55);
+    }
+    .hero::after {
+      content: ""; position: absolute; inset: 0;
+      background: linear-gradient(0deg, var(--bg) 0%, transparent 55%),
+                  radial-gradient(circle at 70% 80%, rgba(255,106,43,.35), transparent 60%);
+    }
+    .hero-content { position: relative; z-index: 1; max-width: 680px; }
+    .kicker {
+      display: inline-block; color: var(--gold); font-weight: 700; letter-spacing: .05em;
+      border: 1px solid rgba(255,181,71,.5); border-radius: 99px; padding: 4px 16px; margin-bottom: 18px;
+    }
+    .hero h1 { font-size: clamp(2.8rem, 9vw, 5.5rem); line-height: 1.05; font-weight: 900; }
+    .hero h1 span {
+      background: linear-gradient(90deg, var(--gold), var(--ember));
+      -webkit-background-clip: text; background-clip: text; color: transparent;
+    }
+    .hero p { font-size: 1.25rem; color: var(--muted); margin: 18px 0 32px; }
+    .btn {
+      display: inline-block; text-decoration: none; font-weight: 700;
+      background: linear-gradient(90deg, var(--gold), var(--ember)); color: #1b0f08;
+      padding: 14px 34px; border-radius: 99px; border: 0; cursor: pointer; font-size: 1.05rem;
+      font-family: inherit; transition: transform .2s, box-shadow .2s;
+    }
+    .btn:hover { transform: translateY(-2px); box-shadow: 0 10px 30px rgba(255,106,43,.35); }
+
+    /* ABOUT */
+    .about-grid { display: grid; grid-template-columns: 1.2fr 1fr; gap: 50px; align-items: center; }
+    .about-grid img { border-radius: var(--radius); aspect-ratio: 4/3; object-fit: cover; width: 100%; }
+    .about-text { color: var(--muted); white-space: pre-line; }
+
+    /* SERVICES */
+    .services { background: var(--bg-2); }
+    .cards { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 22px; }
+    .card {
+      background: var(--bg); border-radius: var(--radius); padding: 30px;
+      border: 1px solid rgba(255,181,71,.15); transition: border-color .2s, transform .2s;
+    }
+    .card:hover { border-color: var(--ember); transform: translateY(-4px); }
+    .card h3 { color: var(--gold); font-size: 1.3rem; margin-bottom: 8px; }
+    .card p { color: var(--muted); }
+
+    /* GALLERY */
+    .gallery { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 16px; }
+    .gallery figure { border-radius: var(--radius); overflow: hidden; background: var(--bg-2); }
+    .gallery img { aspect-ratio: 1; object-fit: cover; width: 100%; transition: transform .4s; }
+    .gallery figure:hover img { transform: scale(1.05); }
+    .gallery figcaption { padding: 10px 16px; color: var(--muted); font-size: .95rem; }
+
+    /* CONTACT */
+    .contact { background: var(--bg-2); }
+    .contact-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 50px; }
+    .contact-lines a { display: block; text-decoration: none; margin: 10px 0; font-size: 1.15rem; }
+    .contact-lines a:hover { color: var(--gold); }
+    form { display: grid; gap: 14px; }
+    input, textarea {
+      width: 100%; padding: 14px 16px; border-radius: 12px; border: 1px solid #3a2e27;
+      background: var(--bg); color: var(--text); font-family: inherit; font-size: 1rem;
+    }
+    input:focus, textarea:focus { outline: 2px solid var(--ember); border-color: transparent; }
+    textarea { min-height: 120px; resize: vertical; }
+
+    footer { text-align: center; padding: 30px 0; color: var(--muted); font-size: .9rem; }
+
+    @media (max-width: 760px) {
+      section { padding: 60px 0; }
+      .about-grid, .contact-grid { grid-template-columns: 1fr; gap: 30px; }
+    }
+  </style>
+</head>
+<body>
+
+  <section class="hero">
+    <div class="hero-bg" id="hero-bg"></div>
+    <div class="wrap hero-content">
+      <span class="kicker" id="hero-kicker"></span>
+      <h1><span id="hero-title"></span></h1>
+      <p id="hero-subtitle"></p>
+      <a class="btn" id="hero-btn" href="#contact"></a>
+    </div>
+  </section>
+
+  <section id="about">
+    <div class="wrap about-grid">
+      <div>
+        <h2 id="about-title"></h2>
+        <p class="about-text" id="about-text"></p>
+      </div>
+      <img id="about-img" alt="">
+    </div>
+  </section>
+
+  <section class="services">
+    <div class="wrap">
+      <h2 id="services-title"></h2>
+      <div class="cards" id="services"></div>
+    </div>
+  </section>
+
+  <section>
+    <div class="wrap">
+      <h2 id="gallery-title"></h2>
+      <div class="gallery" id="gallery"></div>
+    </div>
+  </section>
+
+  <section class="contact" id="contact">
+    <div class="wrap contact-grid">
+      <div>
+        <h2 id="contact-title"></h2>
+        <p id="contact-text" style="color:var(--muted)"></p>
+        <div class="contact-lines" id="contact-lines"></div>
+      </div>
+      <!-- טופס יצירת קשר: הפניות מגיעות לנטליפיי (Forms) בחינם -->
+      <form name="contact" method="POST" data-netlify="true" netlify-honeypot="bot-field">
+        <input type="hidden" name="form-name" value="contact">
+        <p hidden><label>לא למלא: <input name="bot-field"></label></p>
+        <input name="name" placeholder="שם מלא" required>
+        <input name="phone" type="tel" placeholder="טלפון" required>
+        <input name="email" type="email" placeholder="אימייל">
+        <textarea name="message" placeholder="ספרו לנו על האירוע"></textarea>
+        <button class="btn" type="submit">שליחה</button>
+      </form>
+    </div>
+  </section>
+
+  <footer id="footer"></footer>
+
+  <script>
+    // כל הטקסטים והתמונות נטענים מהקובץ content/home.json
+    // שאותו עורכים דרך פאנל הניהול בכתובת /admin
+    const $ = (id) => document.getElementById(id);
+    const esc = (s) => String(s ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+
+    fetch('/content/home.json', { cache: 'no-store' })
+      .then(r => r.json())
+      .then(d => {
+        document.title = d.site_title || document.title;
+
+        $('hero-bg').style.backgroundImage = `url("${d.hero.image}")`;
+        $('hero-kicker').textContent = d.hero.kicker;
+        $('hero-title').textContent = d.hero.title;
+        $('hero-subtitle').textContent = d.hero.subtitle;
+        $('hero-btn').textContent = d.hero.button_text;
+        $('hero-btn').href = d.hero.button_link || '#contact';
+
+        $('about-title').textContent = d.about.title;
+        $('about-text').textContent = d.about.text;
+        $('about-img').src = d.about.image;
+
+        $('services-title').textContent = d.services_title;
+        $('services').innerHTML = (d.services || []).map(s =>
+          `<div class="card"><h3>${esc(s.title)}</h3><p>${esc(s.text)}</p></div>`).join('');
+
+        $('gallery-title').textContent = d.gallery_title;
+        $('gallery').innerHTML = (d.gallery || []).map(g =>
+          `<figure><img src="${esc(g.image)}" alt="${esc(g.caption)}" loading="lazy">
+           ${g.caption ? `<figcaption>${esc(g.caption)}</figcaption>` : ''}</figure>`).join('');
+
+        const c = d.contact || {};
+        $('contact-title').textContent = c.title;
+        $('contact-text').textContent = c.text;
+        $('contact-lines').innerHTML = [
+          c.phone && `<a href="tel:${esc(c.phone)}">📞 ${esc(c.phone)}</a>`,
+          c.whatsapp && `<a href="https://wa.me/${esc(c.whatsapp)}" target="_blank">💬 וואטסאפ</a>`,
+          c.email && `<a href="mailto:${esc(c.email)}">✉️ ${esc(c.email)}</a>`
+        ].filter(Boolean).join('');
+
+        $('footer').textContent = d.footer_text;
+      });
+
+    // אחרי התחברות דרך קישור ההזמנה – מעביר לפאנל הניהול
+    if (window.netlifyIdentity) {
+      netlifyIdentity.on('init', user => {
+        if (!user) netlifyIdentity.on('login', () => { document.location.href = '/admin/'; });
+      });
+    }
+  </script>
+</body>
+</html>

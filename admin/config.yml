@@ -1,0 +1,70 @@
+# הגדרות פאנל הניהול (Decap CMS)
+# כל שמירה בפאנל = שינוי בגיטהאב = נטליפיי מעדכן את האתר אוטומטית
+backend:
+  name: git-gateway
+  branch: main
+
+locale: he
+
+media_folder: "images/uploads"
+public_folder: "/images/uploads"
+
+collections:
+  - name: "pages"
+    label: "דפי האתר"
+    files:
+      - name: "home"
+        label: "דף הבית"
+        file: "content/home.json"
+        format: "json"
+        fields:
+          - { name: "site_title", label: "כותרת הלשונית בדפדפן", widget: "string" }
+
+          - name: "hero"
+            label: "חלק עליון (באנר)"
+            widget: "object"
+            fields:
+              - { name: "kicker", label: "תגית קטנה מעל הכותרת", widget: "string" }
+              - { name: "title", label: "כותרת ראשית", widget: "string" }
+              - { name: "subtitle", label: "משפט משנה", widget: "text" }
+              - { name: "image", label: "תמונת רקע", widget: "image" }
+              - { name: "button_text", label: "טקסט הכפתור", widget: "string" }
+              - { name: "button_link", label: "קישור הכפתור", widget: "string", default: "#contact" }
+
+          - name: "about"
+            label: "מי אנחנו"
+            widget: "object"
+            fields:
+              - { name: "title", label: "כותרת", widget: "string" }
+              - { name: "text", label: "טקסט", widget: "text" }
+              - { name: "image", label: "תמונה", widget: "image" }
+
+          - { name: "services_title", label: "כותרת – מה אנחנו מציעים", widget: "string" }
+          - name: "services"
+            label: "כרטיסים – מה אנחנו מציעים"
+            label_singular: "כרטיס"
+            widget: "list"
+            fields:
+              - { name: "title", label: "כותרת", widget: "string" }
+              - { name: "text", label: "תיאור", widget: "text" }
+
+          - { name: "gallery_title", label: "כותרת הגלריה", widget: "string" }
+          - name: "gallery"
+            label: "תמונות בגלריה"
+            label_singular: "תמונה"
+            widget: "list"
+            fields:
+              - { name: "image", label: "תמונה", widget: "image" }
+              - { name: "caption", label: "כיתוב", widget: "string", required: false }
+
+          - name: "contact"
+            label: "יצירת קשר"
+            widget: "object"
+            fields:
+              - { name: "title", label: "כותרת", widget: "string" }
+              - { name: "text", label: "טקסט", widget: "text" }
+              - { name: "phone", label: "טלפון", widget: "string", required: false }
+              - { name: "email", label: "אימייל", widget: "string", required: false }
+              - { name: "whatsapp", label: "וואטסאפ (מספר בפורמט 9725...)", widget: "string", required: false }
+
+          - { name: "footer_text", label: "טקסט בתחתית", widget: "string" }

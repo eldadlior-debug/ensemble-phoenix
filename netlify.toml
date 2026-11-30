@@ -1,9 +1,0 @@
-# אתר סטטי – אין צורך בבנייה
-[build]
-  publish = "."
-  command = ""
-
-[[headers]]
-  for = "/content/*"
-  [headers.values]
-    Cache-Control = "no-cache"

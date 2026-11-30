@@ -8,8 +8,6 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Rubik:wght@400;500;700;900&display=swap" rel="stylesheet">
-  <!-- נדרש כדי שקישור ההזמנה לפאנל הניהול יעבוד -->
-  <script src="https://identity.netlify.com/v1/netlify-identity-widget.js"></script>
   <style>
     :root {
       --bg: #14100e;
@@ -101,16 +99,11 @@
 
     /* CONTACT */
     .contact { background: var(--bg-2); }
-    .contact-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 50px; }
-    .contact-lines a { display: block; text-decoration: none; margin: 10px 0; font-size: 1.15rem; }
-    .contact-lines a:hover { color: var(--gold); }
-    form { display: grid; gap: 14px; }
-    input, textarea {
-      width: 100%; padding: 14px 16px; border-radius: 12px; border: 1px solid #3a2e27;
-      background: var(--bg); color: var(--text); font-family: inherit; font-size: 1rem;
-    }
-    input:focus, textarea:focus { outline: 2px solid var(--ember); border-color: transparent; }
-    textarea { min-height: 120px; resize: vertical; }
+    .contact-grid { max-width: 640px; }
+    .contact-lines { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 24px; }
+    .contact-lines a { text-decoration: none; padding: 12px 24px; border-radius: 99px; border: 1px solid rgba(255,181,71,.4); font-size: 1.05rem; }
+    .contact-lines a:hover { border-color: var(--ember); color: var(--gold); }
+    .contact-lines a.main { background: linear-gradient(90deg, var(--gold), var(--ember)); color: #1b0f08; border: 0; font-weight: 700; }
 
     footer { text-align: center; padding: 30px 0; color: var(--muted); font-size: .9rem; }
 
@@ -163,16 +156,6 @@
         <p id="contact-text" style="color:var(--muted)"></p>
         <div class="contact-lines" id="contact-lines"></div>
       </div>
-      <!-- טופס יצירת קשר: הפניות מגיעות לנטליפיי (Forms) בחינם -->
-      <form name="contact" method="POST" data-netlify="true" netlify-honeypot="bot-field">
-        <input type="hidden" name="form-name" value="contact">
-        <p hidden><label>לא למלא: <input name="bot-field"></label></p>
-        <input name="name" placeholder="שם מלא" required>
-        <input name="phone" type="tel" placeholder="טלפון" required>
-        <input name="email" type="email" placeholder="אימייל">
-        <textarea name="message" placeholder="ספרו לנו על האירוע"></textarea>
-        <button class="btn" type="submit">שליחה</button>
-      </form>
     </div>
   </section>
 
@@ -184,7 +167,7 @@
     const $ = (id) => document.getElementById(id);
     const esc = (s) => String(s ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 
-    fetch('/content/home.json', { cache: 'no-store' })
+    fetch('content/home.json', { cache: 'no-store' })
       .then(r => r.json())
       .then(d => {
         document.title = d.site_title || document.title;
@@ -213,20 +196,14 @@
         $('contact-title').textContent = c.title;
         $('contact-text').textContent = c.text;
         $('contact-lines').innerHTML = [
+          c.whatsapp && `<a class="main" href="https://wa.me/${esc(c.whatsapp)}" target="_blank">💬 ${esc(c.whatsapp_button || 'שלחו וואטסאפ')}</a>`,
           c.phone && `<a href="tel:${esc(c.phone)}">📞 ${esc(c.phone)}</a>`,
-          c.whatsapp && `<a href="https://wa.me/${esc(c.whatsapp)}" target="_blank">💬 וואטסאפ</a>`,
+          
           c.email && `<a href="mailto:${esc(c.email)}">✉️ ${esc(c.email)}</a>`
         ].filter(Boolean).join('');
 
         $('footer').textContent = d.footer_text;
       });
-
-    // אחרי התחברות דרך קישור ההזמנה – מעביר לפאנל הניהול
-    if (window.netlifyIdentity) {
-      netlifyIdentity.on('init', user => {
-        if (!user) netlifyIdentity.on('login', () => { document.location.href = '/admin/'; });
-      });
-    }
   </script>
 </body>
 </html>

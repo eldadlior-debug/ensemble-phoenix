@@ -4,33 +4,52 @@
     "kicker": "אנסמבל לכלי הקשה",
     "title": "אנסמבל פניקס",
     "subtitle": "קצב שעולה מהאפר. מופעים, סדנאות וחוויות מוזיקליות לכל הגילאים.",
-    "image": "/images/hero.svg",
+    "image": "images/hero.svg",
     "button_text": "להזמנת מופע",
     "button_link": "#contact"
   },
   "about": {
     "title": "מי אנחנו",
     "text": "כאן יבוא טקסט על האנסמבל: איך התחלנו, מה מייחד אותנו ומה הקהל מקבל במופע. אפשר לשנות את הטקסט הזה בפאנל הניהול.",
-    "image": "/images/about.svg"
+    "image": "images/about.svg"
   },
   "services_title": "מה אנחנו מציעים",
   "services": [
-    { "title": "מופעים", "text": "מופעי כלי הקשה אנרגטיים לאירועים, פסטיבלים ובמות." },
-    { "title": "סדנאות", "text": "סדנאות קצב ותיפוף לקבוצות, בתי ספר וחברות." },
-    { "title": "אירועים פרטיים", "text": "רגע מוזיקלי מיוחד לחתונות, בר/בת מצווה וימי הולדת." }
+    {
+      "title": "מופעים",
+      "text": "מופעי כלי הקשה אנרגטיים לאירועים, פסטיבלים ובמות."
+    },
+    {
+      "title": "סדנאות",
+      "text": "סדנאות קצב ותיפוף לקבוצות, בתי ספר וחברות."
+    },
+    {
+      "title": "אירועים פרטיים",
+      "text": "רגע מוזיקלי מיוחד לחתונות, בר/בת מצווה וימי הולדת."
+    }
   ],
   "gallery_title": "גלריה",
   "gallery": [
-    { "image": "/images/gallery-1.svg", "caption": "תמונה ראשונה" },
-    { "image": "/images/gallery-2.svg", "caption": "תמונה שנייה" },
-    { "image": "/images/gallery-3.svg", "caption": "תמונה שלישית" }
+    {
+      "image": "images/gallery-1.svg",
+      "caption": "תמונה ראשונה"
+    },
+    {
+      "image": "images/gallery-2.svg",
+      "caption": "תמונה שנייה"
+    },
+    {
+      "image": "images/gallery-3.svg",
+      "caption": "תמונה שלישית"
+    }
   ],
   "contact": {
     "title": "בואו נדבר",
-    "text": "רוצים להזמין מופע או סדנה? השאירו פרטים או פנו ישירות.",
+    "text": "רוצים להזמין מופע או סדנה? דברו איתנו ישירות.",
+    "whatsapp": "972526994462",
+    "whatsapp_button": "שלחו וואטסאפ",
     "phone": "052-6994462",
-    "email": "eldad.lior@gmail.com",
-    "whatsapp": "972526994462"
+    "email": "eldad.lior@gmail.com"
   },
   "footer_text": "© אנסמבל פניקס"
 }

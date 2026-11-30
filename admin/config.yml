@@ -1,13 +1,14 @@
-# הגדרות פאנל הניהול (Decap CMS)
-# כל שמירה בפאנל = שינוי בגיטהאב = נטליפיי מעדכן את האתר אוטומטית
+# הגדרות פאנל הניהול (Sveltia CMS)
+# כל שמירה בפאנל = שינוי בגיטהאב = GitHub Pages מעדכן את האתר אוטומטית (חינם)
 backend:
-  name: git-gateway
+  name: github
+  repo: eldadlior-debug/ensemble-phoenix
   branch: main
 
 locale: he
 
 media_folder: "images/uploads"
-public_folder: "/images/uploads"
+public_folder: "images/uploads"
 
 collections:
   - name: "pages"
@@ -66,5 +67,6 @@ collections:
               - { name: "phone", label: "טלפון", widget: "string", required: false }
               - { name: "email", label: "אימייל", widget: "string", required: false }
               - { name: "whatsapp", label: "וואטסאפ (מספר בפורמט 9725...)", widget: "string", required: false }
+              - { name: "whatsapp_button", label: "טקסט כפתור הוואטסאפ", widget: "string", required: false }
 
           - { name: "footer_text", label: "טקסט בתחתית", widget: "string" }

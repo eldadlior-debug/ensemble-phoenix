@@ -263,6 +263,28 @@
       .hero-content > *, .title-block > h1, .hero .title-block > p, .title-block > #hero-btn, .hero h1 span { animation: none; opacity: 1; transform: none; }
       #dust { display: none; }
     }
+
+    /* ===== תאורה צהובה אחורית במעבר עכבר: חזקה יותר בצד של העכבר, מאירה את כל המשבצת ===== */
+    .card, .musician, .gallery figure { position: relative; isolation: isolate;
+      transition: box-shadow .35s var(--ease), border-color .35s var(--ease); }
+    .card::before, .musician::after, .gallery figure::after {
+      content: ""; position: absolute; inset: 0; border-radius: inherit; pointer-events: none; opacity: 0;
+      transition: opacity .35s var(--ease);
+      background: radial-gradient(circle at var(--mx, 50%) var(--my, 50%),
+        rgba(255,205,95,.30) 0%, rgba(255,196,80,.14) 35%, rgba(255,190,70,.07) 70%, rgba(255,190,70,.05) 100%);
+    }
+    .card::before { z-index: -1; }                                   /* behind the text */
+    .musician::after, .gallery figure::after { z-index: 1; mix-blend-mode: screen; }   /* over the photo, lights it */
+    .musician-name { z-index: 2; }
+    @media (hover: hover) {
+      .card.lit, .musician.lit, .gallery figure.lit {
+        border-color: rgba(255,196,80,.55);
+        box-shadow: calc(var(--dx, 0) * 14px) calc(var(--dy, 0) * 14px) 46px -10px rgba(255,196,80,.55),
+                    0 0 0 1px rgba(255,196,80,.35), 0 0 34px -6px rgba(255,190,70,.35);
+      }
+      .card.lit::before, .musician.lit::after, .gallery figure.lit::after { opacity: 1; }
+    }
+    @media (prefers-reduced-motion: reduce) { .card, .musician, .gallery figure, .card::before, .musician::after, .gallery figure::after { transition: none; } }
   </style>
 </head>
 <body>
@@ -606,6 +628,27 @@
         requestAnimationFrame(frame);
       }
       requestAnimationFrame(frame);
+    })();
+  </script>
+  <script>
+    // light that follows the mouse over clickable tiles (mouse/trackpad only)
+    (function () {
+      if (!matchMedia('(hover: hover)').matches) return;
+      const SEL = '.card, .musician, .gallery figure';
+      let cur = null;
+      document.addEventListener('pointermove', e => {
+        const tile = e.target.closest && e.target.closest(SEL);
+        if (cur && cur !== tile) { cur.classList.remove('lit'); cur = null; }
+        if (!tile) return;
+        const r = tile.getBoundingClientRect();
+        const fx = (e.clientX - r.left) / r.width, fy = (e.clientY - r.top) / r.height;
+        tile.style.setProperty('--mx', (fx * 100).toFixed(1) + '%');
+        tile.style.setProperty('--my', (fy * 100).toFixed(1) + '%');
+        tile.style.setProperty('--dx', ((fx - 0.5) * 2).toFixed(2));   // glow leans toward the mouse
+        tile.style.setProperty('--dy', ((fy - 0.5) * 2).toFixed(2));
+        if (cur !== tile) { tile.classList.add('lit'); cur = tile; }
+      }, { passive: true });
+      document.addEventListener('pointerleave', () => { if (cur) { cur.classList.remove('lit'); cur = null; } });
     })();
   </script>
 </body>

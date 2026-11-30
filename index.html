@@ -49,14 +49,27 @@
       overflow: hidden; padding: 0;
     }
     .hero-bg {
-      position: absolute; inset: 0; background-size: cover; background-position: center;
-      filter: brightness(.55);
+      position: absolute; inset: 0; background-size: cover; background-position: 50% 60%;
+      background-image: url("video/hero-poster.jpg");
     }
+    /* סרטון הרקע של הבאנר */
+    .hero-video {
+      position: absolute; inset: 0; width: 100%; height: 100%;
+      object-fit: cover; object-position: 50% 60%;
+    }
+    /* שכבה כהה עדינה כדי שהכותרת והכפתור יהיו קריאים */
     .hero::after {
-      content: ""; position: absolute; inset: 0;
-      background: linear-gradient(0deg, var(--bg) 0%, transparent 55%),
-                  radial-gradient(circle at 70% 80%, rgba(255,106,43,.35), transparent 60%);
+      content: ""; position: absolute; inset: 0; pointer-events: none;
+      background: linear-gradient(0deg, var(--bg) 0%, rgba(0,0,0,0) 40%),
+                  linear-gradient(to left, rgba(0,0,0,.72) 0%, rgba(0,0,0,.45) 55%, rgba(0,0,0,.2) 100%);
     }
+    @media (max-width: 759px) {
+      .hero::after {
+        background: linear-gradient(0deg, var(--bg) 0%, rgba(0,0,0,0) 40%),
+                    linear-gradient(180deg, rgba(0,0,0,.35) 0%, rgba(0,0,0,.62) 100%);
+      }
+    }
+    @media (prefers-reduced-motion: reduce) { .hero-video { display: none; } }
     .hero-content { position: relative; z-index: 1; max-width: 680px; }
     .kicker {
       display: inline-block; color: var(--gold); font-weight: 700; letter-spacing: .05em;
@@ -152,6 +165,13 @@
 
   <section class="hero">
     <div class="hero-bg" id="hero-bg"></div>
+    <video class="hero-video" id="hero-video" autoplay muted loop playsinline preload="metadata"
+           poster="video/hero-poster.jpg" aria-hidden="true">
+      <source src="video/hero-1280.webm" type="video/webm" media="(max-width: 900px)">
+      <source src="video/hero-1280.mp4" type="video/mp4" media="(max-width: 900px)">
+      <source src="video/hero-1920.webm" type="video/webm">
+      <source src="video/hero-1920.mp4" type="video/mp4">
+    </video>
     <div class="wrap hero-content">
       <span class="kicker" id="hero-kicker"></span>
       <h1><span id="hero-title"></span></h1>
@@ -334,6 +354,11 @@
       if (still) { f.style.transform = `translate(${innerWidth * .04}px, ${innerHeight * .38}px) rotate(-8deg)`; }
       else requestAnimationFrame(frame);
     })();
+  </script>
+  <script>
+    if (matchMedia('(prefers-reduced-motion: reduce)').matches) {
+      const v = document.getElementById('hero-video'); if (v) v.remove();
+    }
   </script>
 </body>
 </html>

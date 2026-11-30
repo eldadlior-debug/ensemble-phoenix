@@ -230,6 +230,14 @@
     #fall-feather { position: fixed; top: 0; left: 0; width: 64px; opacity: .6; z-index: -1; pointer-events: none;
       will-change: transform; filter: drop-shadow(0 0 10px rgba(255,150,60,.55)); visibility: hidden; }
     @media (min-width: 760px) { #fall-feather { width: 90px; opacity: .85; } }
+
+    /* כפתור "להזמנת מופע" בבאנר: ממשיך את ההתבהרות של הכותרת לצהוב-זהב בהיר */
+    #hero-btn {
+      background: linear-gradient(135deg, #fff4d2, #ffd884 50%, #ffb547);
+      color: #2a1606;
+      box-shadow: 0 10px 30px -8px rgba(255,200,90,.55), inset 0 1px 0 rgba(255,255,255,.7);
+    }
+    #hero-btn:hover { color: #2a1606; box-shadow: 0 16px 40px -8px rgba(255,205,100,.7), inset 0 1px 0 rgba(255,255,255,.7); }
     @media (prefers-reduced-motion: reduce) {
       #fall-feather { display: none; }
       .hero-content > *, .hero .hero-content > h1, .hero h1 span { animation: none; opacity: 1; transform: none; }

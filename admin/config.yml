@@ -25,7 +25,7 @@ collections:
             label: "חלק עליון (באנר)"
             widget: "object"
             fields:
-              - { name: "kicker", label: "תגית קטנה מעל הכותרת", widget: "string" }
+              - { name: "kicker", label: "תגית קטנה מעל הכותרת (להשאיר ריק כדי להסתיר)", widget: "string", required: false }
               - { name: "title", label: "כותרת ראשית", widget: "string" }
               - { name: "subtitle", label: "משפט משנה", widget: "text" }
               - { name: "image", label: "תמונת רקע", widget: "image", required: false }

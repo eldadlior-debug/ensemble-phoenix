@@ -248,6 +248,7 @@
     }
     .contact-lines a.main.wa:hover { color: #232a0e; box-shadow: 0 16px 40px -8px rgba(200,210,120,.6), inset 0 1px 0 rgba(255,255,255,.7); }
     .wa-ico { width: 20px; height: 20px; fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linejoin: round; }
+    .kicker[hidden] { display: none; }
     @media (prefers-reduced-motion: reduce) {
       #fall-feather { display: none; }
       .hero-content > *, .hero .hero-content > h1, .hero h1 span { animation: none; opacity: 1; transform: none; }
@@ -348,7 +349,8 @@
         document.title = d.site_title || document.title;
 
         if (d.hero.image) $('hero-bg').style.backgroundImage = `url("${rel(d.hero.image)}")`;
-        $('hero-kicker').textContent = d.hero.kicker;
+        $('hero-kicker').textContent = d.hero.kicker || '';
+        $('hero-kicker').hidden = !d.hero.kicker;
         $('hero-title').textContent = d.hero.title;
         $('hero-subtitle').textContent = d.hero.subtitle;
         $('hero-btn').textContent = d.hero.button_text;

@@ -56,6 +56,17 @@ collections:
               - { name: "text", label: "טקסט", widget: "text" }
               - { name: "image", label: "תמונה (לא חובה)", widget: "image", required: false }
 
+          - { name: "musicians_title", label: "כותרת – נגני ההרכב", widget: "string", required: false }
+          - name: "musicians"
+            label: "נגני ההרכב"
+            label_singular: "נגן"
+            widget: "list"
+            required: false
+            fields:
+              - { name: "name", label: "שם", widget: "string" }
+              - { name: "image", label: "תמונה", widget: "image", required: false }
+              - { name: "bio", label: "קורות חיים קצרים", widget: "text" }
+
           - { name: "services_title", label: "כותרת – מה אנחנו מציעים", widget: "string" }
           - name: "services"
             label: "כרטיסים – מה אנחנו מציעים"

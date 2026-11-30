@@ -4,368 +4,238 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>אנסמבל פניקס</title>
-  <meta name="description" content="אנסמבל פניקס – מופעי כלי הקשה ותופים לאירועים">
-  <meta name="theme-color" content="#F26A1B">
+  <meta name="description" content="אנסמבל פניקס – מופעים וסדנאות כלי הקשה">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Karantina:wght@400;700&family=IBM+Plex+Sans+Hebrew:wght@400;500;700&display=swap" rel="stylesheet">
   <style>
-    /* ===== צבעים וגופנים ===== */
     :root {
-      --orange: #F26A1B;   /* כתום פניקס */
-      --ember: #B3260E;    /* אדום גחלים */
-      --black: #000000;
-      --white: #FFFFFF;
-      --stone: #2B2B2B;    /* קו מפריד על שחור */
-      --muted: #B5B5B5;    /* טקסט משני */
-      --display: 'Karantina', 'IBM Plex Sans Hebrew', sans-serif;
-      --body: 'IBM Plex Sans Hebrew', system-ui, sans-serif;
-      --pad: 20px;
+      --bg: #14100e;
+      --bg-2: #1f1814;
+      --ember: #ff6a2b;
+      --gold: #ffb547;
+      --text: #f6ede6;
+      --muted: #c3b2a6;
+      --radius: 18px;
     }
     * { box-sizing: border-box; margin: 0; padding: 0; }
     html { scroll-behavior: smooth; }
     body {
-      font-family: var(--body);
-      font-size: 17px;
-      line-height: 1.75;
-      color: var(--white);
-      background: var(--black);
+      font-family: 'IBM Plex Sans Hebrew', system-ui, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.7;
+      font-size: 18px;
     }
     img { max-width: 100%; display: block; }
     a { color: inherit; }
-    :focus-visible { outline: 3px solid var(--white); outline-offset: 3px; }
-    .hero :focus-visible, .contact :focus-visible { outline-color: var(--black); }
-
-    .wrap { width: 100%; max-width: 680px; margin-inline: auto; padding-inline: var(--pad); }
-    section { padding-block: 56px; }
-    section + section { border-block-start: 1px solid var(--stone); }
+    .wrap { width: min(1100px, 92%); margin-inline: auto; }
+    section { padding: 90px 0; }
     h2 {
-      font-family: var(--display);
+      font-family: 'Karantina', sans-serif;
+      font-size: clamp(2.6rem, 6vw, 3.6rem);
+      line-height: 1.05;
       font-weight: 700;
-      font-size: 3rem;
-      line-height: 1;
-      margin-block-end: 24px;
+      margin-bottom: 28px;
     }
-    .hidden { display: none !important; }
-
-    .btn {
-      display: inline-flex; align-items: center; justify-content: center; gap: 10px;
-      min-height: 52px; padding-inline: 28px;
-      font: 700 1.05rem var(--body);
-      text-decoration: none; border: 0; border-radius: 999px; cursor: pointer;
+    h2::after {
+      content: ""; display: block; width: 60px; height: 4px; margin-top: 10px;
+      background: linear-gradient(90deg, var(--gold), var(--ember)); border-radius: 4px;
     }
-    .btn-black { background: var(--black); color: var(--white); }
-    .btn-line { background: transparent; color: var(--black); border: 2px solid var(--black); }
-    .btn-orange { background: var(--orange); color: var(--black); }
 
-    /* ===== באנר עליון ===== */
+    /* HERO */
     .hero {
-      overflow: hidden;
-      background: var(--orange);
-      color: var(--black);
-      padding-block: 40px 48px;
-      border: 0;
+      position: relative; min-height: 92vh; display: flex; align-items: center;
+      overflow: hidden; padding: 0;
     }
-    .hero-name {
-      font-family: var(--display);
-      font-weight: 700;
-      font-size: 30vw;
-      line-height: .8;
-      white-space: nowrap;
-      margin-inline-start: -.04em;
-      padding-block-start: .08em;
+    .hero-bg {
+      position: absolute; inset: 0; background-size: cover; background-position: center;
+      filter: brightness(.55);
     }
-    .hero-sub {
-      font-size: 1.15rem;
-      font-weight: 500;
-      margin-block: 14px 32px;
+    .hero::after {
+      content: ""; position: absolute; inset: 0;
+      background: linear-gradient(0deg, var(--bg) 0%, transparent 55%),
+                  radial-gradient(circle at 70% 80%, rgba(255,106,43,.35), transparent 60%);
     }
-
-    /* שורת הקצב – האלמנט שזוכרים */
-    .rhythm {
-      display: grid;
-      grid-template-columns: repeat(16, 1fr);
-      gap: 5px;
-      margin-block-end: 18px;
+    .hero-content { position: relative; z-index: 1; max-width: 680px; }
+    .kicker {
+      display: inline-block; color: var(--gold); font-weight: 700; letter-spacing: .05em;
+      border: 1px solid rgba(255,181,71,.5); border-radius: 99px; padding: 4px 16px; margin-bottom: 18px;
     }
-    .step {
-      aspect-ratio: 1;
-      border-radius: 50%;
-      border: 2px solid var(--black);
+    .hero h1 { font-family: 'Karantina', sans-serif; font-size: clamp(4rem, 14vw, 8rem); line-height: .95; font-weight: 700; }
+    .hero h1 span {
+      background: linear-gradient(90deg, var(--gold), var(--ember));
+      -webkit-background-clip: text; background-clip: text; color: transparent;
     }
-    .step.on { background: var(--black); }
-    .step:nth-child(4n+1) { border-color: var(--ember); }
-    .step.on:nth-child(4n+1) { background: var(--ember); }
-    .step.now { transform: scale(1.35); background: var(--white); border-color: var(--white); }
-    .hero-actions { display: flex; flex-wrap: wrap; gap: 12px; margin-block-start: 26px; }
-    .play-icon { width: 14px; height: 14px; transform: scaleX(-1); }
-    .play-icon.stop { transform: none; }
-
-    /* ===== הופעות ===== */
-    .shows-list { list-style: none; }
-    .show {
-      display: grid;
-      grid-template-columns: 64px 1fr;
-      gap: 4px 16px;
-      padding-block: 18px;
-      border-block-end: 1px solid var(--stone);
+    .hero p { font-size: 1.25rem; color: var(--muted); margin: 18px 0 32px; }
+    .btn {
+      display: inline-block; text-decoration: none; font-weight: 700;
+      background: linear-gradient(90deg, var(--gold), var(--ember)); color: #1b0f08;
+      padding: 14px 34px; border-radius: 99px; border: 0; cursor: pointer; font-size: 1.05rem;
+      font-family: inherit; transition: transform .2s, box-shadow .2s;
     }
-    .show:first-child { padding-block-start: 0; }
-    .show-date { grid-row: span 2; text-align: center; }
-    .show-day { font-family: var(--display); font-weight: 700; font-size: 3.2rem; line-height: .9; }
-    .show-month { font-size: .9rem; font-weight: 500; }
-    .show-title { font-weight: 700; font-size: 1.1rem; line-height: 1.4; }
-    .show-meta { color: var(--muted); font-size: .95rem; }
-    .show .btn { grid-column: 2; justify-self: start; min-height: 44px; margin-block-start: 8px; padding-inline: 20px; }
-    .empty { color: var(--muted); }
+    .btn:hover { transform: translateY(-2px); box-shadow: 0 10px 30px rgba(255,106,43,.35); }
 
-    /* ===== מי אנחנו ===== */
-    .about-text { white-space: pre-line; }
-    .about-img { margin-block-start: 28px; width: 100%; aspect-ratio: 4/3; object-fit: cover; }
+    /* ABOUT */
+    .about-grid { display: grid; grid-template-columns: 1.2fr 1fr; gap: 50px; align-items: center; }
+    .about-grid img { border-radius: var(--radius); aspect-ratio: 4/3; object-fit: cover; width: 100%; }
+    .about-text { color: var(--muted); white-space: pre-line; }
 
-    /* ===== אירועים ===== */
-    .events { list-style: none; }
-    .events li { padding-block: 16px; border-block-start: 2px solid var(--white); }
-    .events li:last-child { border-block-end: 2px solid var(--white); }
-    .events h3 { font-size: 1.15rem; }
-    .events p { color: var(--muted); }
-
-    /* ===== איך מזמינים ===== */
-    .steps { list-style: none; counter-reset: s; }
-    .steps li {
-      counter-increment: s;
-      display: grid; grid-template-columns: 48px 1fr; gap: 0 14px;
-      padding-block: 12px;
+    /* SERVICES */
+    .services { background: var(--bg-2); }
+    .cards { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 22px; }
+    .card {
+      background: var(--bg); border-radius: var(--radius); padding: 30px;
+      border: 1px solid rgba(255,181,71,.15); transition: border-color .2s, transform .2s;
     }
-    .steps li::before {
-      content: counter(s);
-      grid-row: span 2;
-      font-family: var(--display); font-weight: 700; font-size: 3rem; line-height: 1;
-      color: var(--orange);
-    }
-    .steps h3 { font-size: 1.15rem; }
-    .steps p { color: var(--muted); }
+    .card:hover { border-color: var(--ember); transform: translateY(-4px); }
+    .card h3 { color: var(--gold); font-size: 1.3rem; margin-bottom: 8px; }
 
-    /* ===== גלריה ===== */
-    .gallery { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
-    .gallery figure:first-child { grid-column: span 2; }
-    .gallery img { width: 100%; aspect-ratio: 1; object-fit: cover; }
-    .gallery figure:first-child img { aspect-ratio: 3/2; }
-    .gallery figcaption { font-size: .85rem; color: var(--muted); padding-block-start: 4px; }
+    /* SHOWS */
+    .show-card { display: flex; gap: 20px; align-items: flex-start; }
+    .show-date { text-align: center; min-width: 60px; }
+    .show-day { font-family: 'Karantina', sans-serif; font-size: 3.4rem; line-height: .9; font-weight: 700; color: var(--gold); }
+    .show-month { color: var(--muted); font-size: .9rem; }
+    .show-card .btn { margin-top: 12px; padding: 10px 24px; font-size: .95rem; }
+    .card p { color: var(--muted); }
 
-    /* ===== יצירת קשר ===== */
-    .contact { background: var(--orange); color: var(--black); border: 0 !important; }
-    .contact p { font-size: 1.1rem; }
-    .contact .btn { width: 100%; margin-block: 28px 20px; }
-    .contact-lines { display: flex; flex-direction: column; gap: 4px; }
-    .contact-lines a { min-height: 44px; display: inline-flex; align-items: center; font-weight: 500; }
+    /* GALLERY */
+    .gallery { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 16px; }
+    .gallery figure { border-radius: var(--radius); overflow: hidden; background: var(--bg-2); }
+    .gallery img { aspect-ratio: 1; object-fit: cover; width: 100%; transition: transform .4s; }
+    .gallery figure:hover img { transform: scale(1.05); }
+    .gallery figcaption { padding: 10px 16px; color: var(--muted); font-size: .95rem; }
 
-    footer { padding-block: 24px; font-size: .9rem; color: var(--muted); }
+    /* CONTACT */
+    .contact { background: var(--bg-2); }
+    .contact-grid { max-width: 640px; }
+    .contact-lines { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 24px; }
+    .contact-lines a { text-decoration: none; padding: 12px 24px; border-radius: 99px; border: 1px solid rgba(255,181,71,.4); font-size: 1.05rem; }
+    .contact-lines a:hover { border-color: var(--ember); color: var(--gold); }
+    .contact-lines a.main { background: linear-gradient(90deg, var(--gold), var(--ember)); color: #1b0f08; border: 0; font-weight: 700; }
 
-    /* ===== אייפד ומחשב ===== */
-    @media (min-width: 700px) {
-      body { font-size: 18px; }
-      section { padding-block: 88px; }
-      h2 { font-size: 4rem; }
-      .hero-name { font-size: 14rem; }
-      .rhythm { max-width: 560px; gap: 8px; }
-      .contact .btn { width: auto; }
-    }
+    footer { text-align: center; padding: 30px 0; color: var(--muted); font-size: .9rem; }
 
-    @media (prefers-reduced-motion: reduce) {
-      html { scroll-behavior: auto; }
-      .step.now { transform: none; }
+    @media (max-width: 760px) {
+      section { padding: 60px 0; }
+      .about-grid, .contact-grid { grid-template-columns: 1fr; gap: 30px; }
     }
   </style>
 </head>
 <body>
 
-  <header class="hero">
-    <div class="wrap">
-      <h1 class="hero-name" id="hero-title"></h1>
-      <p class="hero-sub" id="hero-subtitle"></p>
-      <div class="rhythm" id="rhythm" aria-hidden="true"></div>
-      <div class="hero-actions">
-        <a class="btn btn-black" id="hero-btn" href="#contact"></a>
-        <button class="btn btn-line" id="play" type="button">
-          <svg class="play-icon" id="play-icon" viewBox="0 0 14 14" aria-hidden="true"><path d="M2 1l11 6-11 6z" fill="currentColor"/></svg>
-          <span id="play-text"></span>
-        </button>
-      </div>
+  <section class="hero">
+    <div class="hero-bg" id="hero-bg"></div>
+    <div class="wrap hero-content">
+      <span class="kicker" id="hero-kicker"></span>
+      <h1><span id="hero-title"></span></h1>
+      <p id="hero-subtitle"></p>
+      <a class="btn" id="hero-btn" href="#contact"></a>
     </div>
-  </header>
+  </section>
 
-  <main>
-    <section id="shows">
-      <div class="wrap">
-        <h2 id="shows-title"></h2>
-        <ul class="shows-list" id="shows-list"></ul>
-        <p class="empty hidden" id="shows-empty"></p>
-      </div>
-    </section>
+  <section id="shows-section">
+    <div class="wrap">
+      <h2 id="shows-title"></h2>
+      <div class="cards" id="shows"></div>
+      <p id="shows-empty" style="color:var(--muted)" hidden></p>
+    </div>
+  </section>
 
-    <section id="about">
-      <div class="wrap">
+  <section id="about">
+    <div class="wrap about-grid">
+      <div>
         <h2 id="about-title"></h2>
         <p class="about-text" id="about-text"></p>
-        <img class="about-img hidden" id="about-img" alt="" loading="lazy">
       </div>
-    </section>
+      <img id="about-img" alt="">
+    </div>
+  </section>
 
-    <section>
-      <div class="wrap">
-        <h2 id="services-title"></h2>
-        <ul class="events" id="services"></ul>
-      </div>
-    </section>
+  <section class="services">
+    <div class="wrap">
+      <h2 id="services-title"></h2>
+      <div class="cards" id="services"></div>
+    </div>
+  </section>
 
-    <section>
-      <div class="wrap">
-        <h2 id="steps-title"></h2>
-        <ol class="steps" id="steps"></ol>
-      </div>
-    </section>
+  <section>
+    <div class="wrap">
+      <h2 id="gallery-title"></h2>
+      <div class="gallery" id="gallery"></div>
+    </div>
+  </section>
 
-    <section class="hidden" id="gallery-section">
-      <div class="wrap">
-        <h2 id="gallery-title"></h2>
-        <div class="gallery" id="gallery"></div>
-      </div>
-    </section>
-
-    <section class="contact" id="contact">
-      <div class="wrap">
+  <section class="contact" id="contact">
+    <div class="wrap contact-grid">
+      <div>
         <h2 id="contact-title"></h2>
-        <p id="contact-text"></p>
-        <a class="btn btn-black hidden" id="wa" target="_blank" rel="noopener"></a>
+        <p id="contact-text" style="color:var(--muted)"></p>
         <div class="contact-lines" id="contact-lines"></div>
       </div>
-    </section>
-  </main>
+    </div>
+  </section>
 
-  <footer><div class="wrap" id="footer"></div></footer>
+  <footer id="footer"></footer>
 
   <script>
-    // כל הטקסטים נטענים מ-content/home.json (נערך בפאנל הניהול /admin)
+    // כל הטקסטים והתמונות נטענים מהקובץ content/home.json
+    // שאותו עורכים דרך פאנל הניהול בכתובת /admin
     const $ = (id) => document.getElementById(id);
     const esc = (s) => String(s ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
-    const months = ['ינואר','פברואר','מרץ','אפריל','מאי','יוני','יולי','אוגוסט','ספטמבר','אוקטובר','נובמבר','דצמבר'];
-    const days = ['ראשון','שני','שלישי','רביעי','חמישי','שישי','שבת'];
 
     fetch('content/home.json', { cache: 'no-store' })
       .then(r => r.json())
-      .then(render);
+      .then(d => {
+        document.title = d.site_title || document.title;
 
-    function render(d) {
-      document.title = d.site_title || document.title;
-      const h = d.hero || {};
-      $('hero-title').textContent = h.title;
-      fitName();
-      $('hero-subtitle').textContent = h.subtitle;
-      $('hero-btn').textContent = h.button_text;
-      $('hero-btn').href = h.button_link || '#contact';
-      $('play-text').textContent = h.rhythm_button || 'לשמוע את הקצב';
-      setupRhythm(h.rhythm || 'x..x..x.x.x.x..x');
+        $('hero-bg').style.backgroundImage = `url("${d.hero.image}")`;
+        $('hero-kicker').textContent = d.hero.kicker;
+        $('hero-title').textContent = d.hero.title;
+        $('hero-subtitle').textContent = d.hero.subtitle;
+        $('hero-btn').textContent = d.hero.button_text;
+        $('hero-btn').href = d.hero.button_link || '#contact';
 
-      // הופעות: כל ההופעות שברשימה, לפי סדר תאריכים
-      $('shows-title').textContent = d.shows_title;
-      const shows = (d.shows || [])
-        .filter(s => s.date)
-        .sort((a, b) => String(a.date).localeCompare(String(b.date)));
-      $('shows-list').innerHTML = shows.map(s => {
-        const dt = new Date(String(s.date).slice(0,10) + 'T00:00');
-        const where = [s.venue, s.city].filter(Boolean).map(esc).join(', ');
-        return `<li class="show">
-          <div class="show-date"><div class="show-day">${dt.getDate()}</div><div class="show-month">${months[dt.getMonth()]}</div></div>
-          <div class="show-title">${esc(s.title)}</div>
-          <div class="show-meta">יום ${days[dt.getDay()]}${s.time ? `, <bdi>${esc(s.time)}</bdi>` : ''}${where ? `<br>${where}` : ''}</div>
-          ${s.ticket_link ? `<a class="btn btn-orange" href="${esc(s.ticket_link)}" target="_blank" rel="noopener">${esc(s.ticket_text || 'לכרטיסים')}</a>` : ''}
-        </li>`;
-      }).join('');
-      if (!shows.length) { $('shows-empty').textContent = d.shows_empty; $('shows-empty').classList.remove('hidden'); }
+        const months = ['ינואר','פברואר','מרץ','אפריל','מאי','יוני','יולי','אוגוסט','ספטמבר','אוקטובר','נובמבר','דצמבר'];
+        const days = ['ראשון','שני','שלישי','רביעי','חמישי','שישי','שבת'];
+        $('shows-title').textContent = d.shows_title;
+        const shows = (d.shows || []).filter(s => s.date).sort((a, b) => String(a.date).localeCompare(String(b.date)));
+        $('shows').innerHTML = shows.map(s => {
+          const dt = new Date(String(s.date).slice(0,10) + 'T00:00');
+          const where = [s.venue, s.city].filter(Boolean).map(esc).join(', ');
+          return `<div class="card show-card">
+            <div class="show-date"><div class="show-day">${dt.getDate()}</div><div class="show-month">${months[dt.getMonth()]}</div></div>
+            <div><h3>${esc(s.title)}</h3><p>יום ${days[dt.getDay()]}${s.time ? `, <bdi>${esc(s.time)}</bdi>` : ''}${where ? `<br>${where}` : ''}</p>
+            ${s.ticket_link ? `<a class="btn" href="${esc(s.ticket_link)}" target="_blank" rel="noopener">${esc(s.ticket_text || 'לכרטיסים')}</a>` : ''}</div>
+          </div>`;
+        }).join('');
+        if (!shows.length) { $('shows-empty').textContent = d.shows_empty; $('shows-empty').hidden = false; }
 
-      const a = d.about || {};
-      $('about-title').textContent = a.title;
-      $('about-text').textContent = a.text;
-      if (a.image) { $('about-img').src = a.image; $('about-img').classList.remove('hidden'); }
+        $('about-title').textContent = d.about.title;
+        $('about-text').textContent = d.about.text;
+        $('about-img').src = d.about.image;
 
-      $('services-title').textContent = d.services_title;
-      $('services').innerHTML = (d.services || []).map(s => `<li><h3>${esc(s.title)}</h3><p>${esc(s.text)}</p></li>`).join('');
+        $('services-title').textContent = d.services_title;
+        $('services').innerHTML = (d.services || []).map(s =>
+          `<div class="card"><h3>${esc(s.title)}</h3><p>${esc(s.text)}</p></div>`).join('');
 
-      $('steps-title').textContent = d.steps_title;
-      $('steps').innerHTML = (d.steps || []).map(s => `<li><h3>${esc(s.title)}</h3><p>${esc(s.text)}</p></li>`).join('');
-
-      const g = (d.gallery || []).filter(x => x.image);
-      if (g.length) {
         $('gallery-title').textContent = d.gallery_title;
-        $('gallery').innerHTML = g.map(x => `<figure><img src="${esc(x.image)}" alt="${esc(x.caption)}" loading="lazy">${x.caption ? `<figcaption>${esc(x.caption)}</figcaption>` : ''}</figure>`).join('');
-        $('gallery-section').classList.remove('hidden');
-      }
+        $('gallery').innerHTML = (d.gallery || []).map(g =>
+          `<figure><img src="${esc(g.image)}" alt="${esc(g.caption)}" loading="lazy">
+           ${g.caption ? `<figcaption>${esc(g.caption)}</figcaption>` : ''}</figure>`).join('');
 
-      const c = d.contact || {};
-      $('contact-title').textContent = c.title;
-      $('contact-text').textContent = c.text;
-      if (c.whatsapp) { $('wa').href = 'https://wa.me/' + encodeURIComponent(c.whatsapp); $('wa').textContent = c.whatsapp_button || 'שליחת הודעה בוואטסאפ'; $('wa').classList.remove('hidden'); }
-      $('contact-lines').innerHTML = [
-        c.phone && `<a href="tel:${esc(c.phone)}">טלפון: <bdi dir="ltr">&nbsp;${esc(c.phone)}</bdi></a>`,
-        c.email && `<a href="mailto:${esc(c.email)}">מייל: <bdi dir="ltr">&nbsp;${esc(c.email)}</bdi></a>`
-      ].filter(Boolean).join('');
+        const c = d.contact || {};
+        $('contact-title').textContent = c.title;
+        $('contact-text').textContent = c.text;
+        $('contact-lines').innerHTML = [
+          c.whatsapp && `<a class="main" href="https://wa.me/${esc(c.whatsapp)}" target="_blank">💬 ${esc(c.whatsapp_button || 'שלחו וואטסאפ')}</a>`,
+          c.phone && `<a href="tel:${esc(c.phone)}">📞 ${esc(c.phone)}</a>`,
+          
+          c.email && `<a href="mailto:${esc(c.email)}">✉️ ${esc(c.email)}</a>`
+        ].filter(Boolean).join('');
 
-      $('footer').textContent = d.footer_text;
-    }
-
-    // השם בבאנר ממלא בדיוק את רוחב המסך (עד גודל מקסימלי)
-    function fitName() {
-      const el = $('hero-title'), box = el.parentElement;
-      const fit = () => {
-        el.style.fontSize = '100px';
-        el.style.display = 'inline-block';
-        const textW = el.getBoundingClientRect().width;
-        el.style.display = '';
-        const w = box.clientWidth - parseFloat(getComputedStyle(box).paddingInlineStart) * 2;
-        el.style.fontSize = Math.min(w / textW * 100 * 0.98, 380) + 'px';
-      };
-      document.fonts.ready.then(fit);
-      addEventListener('resize', fit);
-    }
-
-    // ===== שורת הקצב: x = מכה, . = שקט =====
-    let pattern = [], timer = null, ctx = null, idx = 0;
-    function setupRhythm(str) {
-      pattern = str.padEnd(16, '.').slice(0, 16).split('').map(ch => ch.toLowerCase() === 'x');
-      $('rhythm').innerHTML = pattern.map(on => `<span class="step${on ? ' on' : ''}"></span>`).join('');
-      $('play').onclick = () => timer ? stop() : play();
-    }
-    function hit(accent) {
-      // צליל תוף שנוצר בדפדפן – בלי קבצי שמע
-      const t = ctx.currentTime, o = ctx.createOscillator(), g = ctx.createGain();
-      o.frequency.setValueAtTime(accent ? 150 : 220, t);
-      o.frequency.exponentialRampToValueAtTime(accent ? 45 : 90, t + .18);
-      g.gain.setValueAtTime(accent ? 1 : .6, t);
-      g.gain.exponentialRampToValueAtTime(.001, t + .3);
-      o.connect(g).connect(ctx.destination); o.start(t); o.stop(t + .3);
-    }
-    function play() {
-      ctx = ctx || new (window.AudioContext || window.webkitAudioContext)();
-      ctx.resume();
-      const steps = document.querySelectorAll('.step');
-      idx = 0; let rounds = 0;
-      $('play-icon').classList.add('stop');
-      $('play-icon').innerHTML = '<rect x="2" y="2" width="10" height="10" fill="currentColor"/>';
-      timer = setInterval(() => {
-        steps.forEach(s => s.classList.remove('now'));
-        steps[idx].classList.add('now');
-        if (pattern[idx]) hit(idx % 4 === 0);
-        idx = (idx + 1) % 16;
-        if (idx === 0 && ++rounds === 4) stop();
-      }, 135);
-    }
-    function stop() {
-      clearInterval(timer); timer = null;
-      document.querySelectorAll('.step').forEach(s => s.classList.remove('now'));
-      $('play-icon').classList.remove('stop');
-      $('play-icon').innerHTML = '<path d="M2 1l11 6-11 6z" fill="currentColor"/>';
-    }
+        $('footer').textContent = d.footer_text;
+      });
   </script>
 </body>
 </html>

@@ -268,12 +268,10 @@
     .card, .musician, .gallery figure { position: relative; isolation: isolate;
       transition: box-shadow .35s var(--ease), border-color .35s var(--ease); }
     .musician-name { z-index: 2; }
-    @media (hover: hover) {
-      .card.lit, .musician.lit, .gallery figure.lit {
+    .card.lit, .musician.lit, .gallery figure.lit {
         border-color: rgba(255,196,80,.55);
         box-shadow: calc(var(--dx, 0) * 20px) calc(var(--dy, 0) * 20px) 50px -10px rgba(255,196,80,.6),
                     0 0 0 1px rgba(255,196,80,.35), 0 0 34px -6px rgba(255,190,70,.35);
-      }
     }
     @media (prefers-reduced-motion: reduce) { .card, .musician, .gallery figure { transition: none; } }
   </style>
@@ -622,12 +620,12 @@
     })();
   </script>
   <script>
-    // light that follows the mouse over clickable tiles (mouse/trackpad only)
+    // glow behind clickable tiles that leans toward the mouse (mouse/trackpad, including iPad with a mouse)
     (function () {
-      if (!matchMedia('(hover: hover)').matches) return;
       const SEL = '.card, .musician, .gallery figure';
       let cur = null;
       document.addEventListener('pointermove', e => {
+        if (e.pointerType === 'touch') return;            // mouse / trackpad only (also an iPad with a mouse)
         const tile = e.target.closest && e.target.closest(SEL);
         if (cur && cur !== tile) { cur.classList.remove('lit'); cur = null; }
         if (!tile) return;

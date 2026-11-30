@@ -50,11 +50,12 @@
     }
     .hero-bg {
       position: absolute; inset: 0; background-size: cover; background-position: center;
-      filter: brightness(.72);
+      filter: brightness(.55);
     }
     .hero::after {
       content: ""; position: absolute; inset: 0;
-      background: linear-gradient(0deg, var(--bg) 0%, transparent 45%);
+      background: linear-gradient(0deg, var(--bg) 0%, transparent 55%),
+                  radial-gradient(circle at 70% 80%, rgba(255,106,43,.35), transparent 60%);
     }
     .hero-content { position: relative; z-index: 1; max-width: 680px; }
     .kicker {
@@ -62,9 +63,11 @@
       border: 1px solid rgba(255,181,71,.5); border-radius: 99px; padding: 4px 16px; margin-bottom: 18px;
     }
     .hero h1 { font-family: 'Karantina', sans-serif; font-size: clamp(4rem, 14vw, 8rem); line-height: .95; font-weight: 700; }
-    .hero h1 span { color: #FFF4E0; }
+    .hero h1 span {
+      background: linear-gradient(90deg, var(--gold), var(--ember));
+      -webkit-background-clip: text; background-clip: text; color: transparent;
+    }
     .hero p { font-size: 1.25rem; color: var(--muted); margin: 18px 0 32px; }
-    .hero-content { text-shadow: 0 2px 18px rgba(0,0,0,.9), 0 0 3px rgba(0,0,0,.6); }
     .btn {
       display: inline-block; text-decoration: none; font-weight: 700;
       background: linear-gradient(90deg, var(--gold), var(--ember)); color: #1b0f08;
@@ -133,9 +136,8 @@
     .musician-dialog p { color: var(--muted); white-space: pre-line; line-height: 1.7; }
     .musician-dialog .close { display: block; width: 100%; min-height: 50px; border: 0; background: var(--gold); color: #1b0f08; font-weight: 700; font-size: 1rem; cursor: pointer; font-family: inherit; }
     @media (min-width: 760px) { .musicians { grid-template-columns: repeat(4, 1fr); } }
-    /* ריווח: פחות רווח בין הבאנר להופעות */
-    .hero { min-height: auto !important; padding: 18vh 0 28px !important; }
-    #shows-section { padding-top: 36px; }
+    .hero { min-height: 70vh; }
+    #shows-section { padding-top: 40px; }
   </style>
 </head>
 <body>
@@ -265,8 +267,7 @@
         $('services').innerHTML = (d.services || []).map(s =>
           `<div class="card"><h3>${esc(s.title)}</h3><p>${esc(s.text)}</p></div>`).join('');
 
-        const galleryItems = (d.gallery || []).filter(g => g.image);
-        $('gallery-section').hidden = !galleryItems.length;
+        $('gallery-section').hidden = !(d.gallery || []).filter(g => g.image).length;
         $('gallery-title').textContent = d.gallery_title;
         $('gallery').innerHTML = (d.gallery || []).map(g =>
           `<figure><img src="${esc(g.image)}" alt="${esc(g.caption)}" loading="lazy">

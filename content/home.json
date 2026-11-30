@@ -80,20 +80,7 @@
     }
   ],
   "gallery_title": "גלריה",
-  "gallery": [
-    {
-      "image": "images/gallery-1.svg",
-      "caption": "תמונה ראשונה"
-    },
-    {
-      "image": "images/gallery-2.svg",
-      "caption": "תמונה שנייה"
-    },
-    {
-      "image": "images/gallery-3.svg",
-      "caption": "תמונה שלישית"
-    }
-  ],
+  "gallery": [],
   "contact": {
     "title": "בואו נדבר",
     "text": "רוצים להזמין מופע או סדנה? דברו איתנו ישירות.",

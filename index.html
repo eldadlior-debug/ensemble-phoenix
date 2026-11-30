@@ -264,27 +264,18 @@
       #dust { display: none; }
     }
 
-    /* ===== תאורה צהובה אחורית במעבר עכבר: חזקה יותר בצד של העכבר, מאירה את כל המשבצת ===== */
+    /* ===== תאורה צהובה אחורית במעבר עכבר: רק הזוהר שמאחורי המשבצת, נוטה לצד של העכבר ===== */
     .card, .musician, .gallery figure { position: relative; isolation: isolate;
       transition: box-shadow .35s var(--ease), border-color .35s var(--ease); }
-    .card::before, .musician::after, .gallery figure::after {
-      content: ""; position: absolute; inset: 0; border-radius: inherit; pointer-events: none; opacity: 0;
-      transition: opacity .35s var(--ease);
-      background: radial-gradient(circle at var(--mx, 50%) var(--my, 50%),
-        rgba(255,205,95,.30) 0%, rgba(255,196,80,.14) 35%, rgba(255,190,70,.07) 70%, rgba(255,190,70,.05) 100%);
-    }
-    .card::before { z-index: -1; }                                   /* behind the text */
-    .musician::after, .gallery figure::after { z-index: 1; mix-blend-mode: screen; }   /* over the photo, lights it */
     .musician-name { z-index: 2; }
     @media (hover: hover) {
       .card.lit, .musician.lit, .gallery figure.lit {
         border-color: rgba(255,196,80,.55);
-        box-shadow: calc(var(--dx, 0) * 14px) calc(var(--dy, 0) * 14px) 46px -10px rgba(255,196,80,.55),
+        box-shadow: calc(var(--dx, 0) * 20px) calc(var(--dy, 0) * 20px) 50px -10px rgba(255,196,80,.6),
                     0 0 0 1px rgba(255,196,80,.35), 0 0 34px -6px rgba(255,190,70,.35);
       }
-      .card.lit::before, .musician.lit::after, .gallery figure.lit::after { opacity: 1; }
     }
-    @media (prefers-reduced-motion: reduce) { .card, .musician, .gallery figure, .card::before, .musician::after, .gallery figure::after { transition: none; } }
+    @media (prefers-reduced-motion: reduce) { .card, .musician, .gallery figure { transition: none; } }
   </style>
 </head>
 <body>

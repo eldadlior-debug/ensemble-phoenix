@@ -122,10 +122,19 @@
     }
 
     /* ===== נגני ההרכב ===== */
-    .musicians { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
-    .musician img { width: 100%; aspect-ratio: 3/4; object-fit: cover; border-radius: var(--radius); margin-bottom: 10px; }
-    .musician h3 { color: var(--gold); font-size: 1.3rem; margin-bottom: 4px; }
-    .musician p { color: var(--muted); font-size: .95rem; line-height: 1.6; }
+    .musicians { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+    .musician { position: relative; display: block; width: 100%; padding: 0; border: 0; background: none; cursor: pointer; border-radius: var(--radius); overflow: hidden; font: inherit; color: var(--text); text-align: start; }
+    .musician img, .musician-noimg { display: block; width: 100%; aspect-ratio: 3/4; object-fit: cover; }
+    .musician-noimg { background: var(--bg-2); }
+    .musician-name { position: absolute; inset-inline: 0; bottom: 0; padding: 12px 14px; background: rgba(0,0,0,.7); font-family: 'Karantina', sans-serif; font-size: 1.6rem; line-height: 1.1; color: #fff; }
+    .musician:focus-visible { outline: 2px solid var(--gold); outline-offset: 3px; }
+    .musician-dialog { width: min(560px, 92vw); border: 0; border-radius: var(--radius); padding: 0; background: var(--bg-2); color: var(--text); }
+    .musician-dialog::backdrop { background: rgba(0,0,0,.75); }
+    .musician-dialog img { width: 100%; aspect-ratio: 4/3; object-fit: cover; display: block; }
+    .musician-dialog .body { padding: 22px; }
+    .musician-dialog h3 { color: var(--gold); font-family: 'Karantina', sans-serif; font-size: 2rem; line-height: 1.1; margin-bottom: 8px; }
+    .musician-dialog p { color: var(--muted); white-space: pre-line; line-height: 1.7; }
+    .musician-dialog .close { display: block; width: 100%; min-height: 50px; border: 0; background: var(--gold); color: #1b0f08; font-weight: 700; font-size: 1rem; cursor: pointer; font-family: inherit; }
     @media (min-width: 760px) { .musicians { grid-template-columns: repeat(4, 1fr); } }
   </style>
 </head>
@@ -229,9 +238,20 @@
         const mus = (d.musicians || []).filter(m => m.name);
         if (mus.length) {
           $('musicians-title').textContent = d.musicians_title || 'נגני ההרכב';
-          $('musicians').innerHTML = mus.map(m =>
-            `<div class="musician">${m.image ? `<img src="${esc(m.image)}" alt="${esc(m.name)}" loading="lazy">` : ''}<h3>${esc(m.name)}</h3><p>${esc(m.bio)}</p></div>`).join('');
+          $('musicians').innerHTML = mus.map((m, i) =>
+            `<button class="musician" type="button" data-i="${i}">${m.image ? `<img src="${esc(m.image)}" alt="" loading="lazy">` : '<span class="musician-noimg"></span>'}<span class="musician-name">${esc(m.name)}</span></button>`).join('');
           $('musicians-section').hidden = false;
+          const dlg = document.createElement('dialog');
+          dlg.className = 'musician-dialog';
+          document.body.appendChild(dlg);
+          dlg.addEventListener('click', e => { if (e.target === dlg) dlg.close(); });
+          $('musicians').querySelectorAll('.musician').forEach(btn => btn.addEventListener('click', () => {
+            const m = mus[+btn.dataset.i];
+            dlg.innerHTML = (m.image ? `<img src="${esc(m.image)}" alt="${esc(m.name)}">` : '') +
+              `<div class="body"><h3>${esc(m.name)}</h3><p>${esc(m.bio)}</p></div><button class="close" type="button">סגירה</button>`;
+            dlg.querySelector('.close').addEventListener('click', () => dlg.close());
+            dlg.showModal();
+          }));
         }
 
         $('about-title').textContent = d.about.title;

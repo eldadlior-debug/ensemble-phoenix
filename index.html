@@ -344,6 +344,38 @@
       }
     }
     @media (prefers-reduced-motion: reduce) { .musician.glow-in { animation: none; } }
+
+    /* ================= רענון (רק כותרות + באנר): כותרת גדולה מילה מתחת למילה בתחתית הווידאו,
+       מיושרת לימין יחד עם המשפט שמתחתיה; הצבעים, המעבר בין הגוונים והברק כל 10 שניות – כמו קודם ================= */
+    .hero { min-height: 100svh; align-items: flex-end; }
+    .hero::after { background: linear-gradient(0deg, rgba(0,0,0,0) 0%, rgba(0,0,0,.45) 32%, rgba(0,0,0,.06) 70%, rgba(0,0,0,.35)) !important; }
+    .hero-bg, .hero-video { -webkit-mask-image: linear-gradient(0deg, transparent 0, #000 30%); mask-image: linear-gradient(0deg, transparent 0, #000 30%); }
+    .hero-content { max-width: none; padding-bottom: 9vh; }
+    .hero-content > .title-block { align-items: flex-start; }
+    .hero h1 { font-size: clamp(5rem, 17vw, 11.5rem); line-height: .84; letter-spacing: -.01em; width: min-content; }
+    .title-block > h1::after { width: 190px; height: 1.5px; margin: 26px 0 20px; }
+    .hero .title-block > p { text-align: start; font-size: clamp(1.6rem, 3.2vw, 2.3rem); line-height: 1.25; font-weight: 600; color: #f3e6d2; }
+    .title-block > #hero-btn { margin-top: 30px; }
+    h2 { font-size: clamp(3.2rem, 8vw, 5.4rem); line-height: .9; }
+    @media (max-width: 759px) {
+      .hero h1 { font-size: clamp(4.6rem, 26vw, 7.5rem); }
+      .hero-content { padding-bottom: 7vh; }
+    }
+    /* ===== כותרת "מדורגת" של פניקס: "אנסמבל" לבן מעל "פניקס" גדול בצבעי האש (עם הברק), קו קצר, ומשפט קריא.
+       הגדלים והיישור המדויק לפי קצה האותיות מחושבים ב-JS (lockup) ===== */
+    .hero h1 span#hero-title { display: block; background: none !important; animation: none !important; }
+    .hero h1 .ln { display: block; width: max-content; white-space: nowrap; line-height: .82;
+      background: linear-gradient(105deg, transparent 40%, rgba(255,255,255,.9) 50%, transparent 60%) no-repeat,
+                  linear-gradient(90deg, var(--gold), var(--ember));
+      background-size: 250% 100%, 100% 100%;
+      -webkit-background-clip: text; background-clip: text; color: transparent;
+      animation: glint 10s ease-in-out infinite; }
+    .hero h1 .ln:not(:last-child) { background: none; -webkit-text-fill-color: #f6eee6; color: #f6eee6; animation: none; line-height: 1; margin-bottom: .02em; }
+    .hero h1 { width: auto !important; font-size: clamp(5rem, 15vw, 10rem); }
+    .title-block > h1::after { width: 72px !important; height: 2px; margin: 22px 0 16px !important;
+      background: linear-gradient(90deg, #ffb547, #ff6a2b) !important; }
+    .hero .title-block > p#hero-subtitle { white-space: nowrap; line-height: 1.15; font-weight: 600; color: #f3e6d2; text-align: start; }
+    @media (prefers-reduced-motion: reduce) { .hero h1 .ln { animation: none; } }
   </style>
 </head>
 <body>
@@ -444,6 +476,31 @@
         $('hero-kicker').textContent = d.hero.kicker || '';
         $('hero-kicker').hidden = !d.hero.kicker;
         $('hero-title').textContent = d.hero.title;
+        (function lockup() {   // כותרת "מדורגת": פניקס הכי גדול, אנסמבל (לבן) בערך בחצי, המשפט קריא – כולם מיושרים לפי קצה האותיות עצמן
+          const t = $('hero-title'), sub = $('hero-subtitle');
+          const words = (d.hero.title || '').trim().split(/\s+/).filter(Boolean);
+          t.innerHTML = words.map(w => `<span class="ln">${esc(w)}</span>`).join('');
+          const cv = document.createElement('canvas').getContext('2d');
+          const ink = (el, fs) => {   // מידות הדיו של הטקסט (בלי המרווחים שהגופן מוסיף מסביב לאותיות)
+            const cs = getComputedStyle(el);
+            cv.font = `${cs.fontWeight} ${fs}px ${cs.fontFamily}`; cv.direction = 'rtl'; cv.textAlign = 'right';
+            const m = cv.measureText(el.textContent.trim());
+            return { right: -m.actualBoundingBoxRight, width: m.actualBoundingBoxLeft + m.actualBoundingBoxRight };
+          };
+          const set = (el, fs) => { el.style.fontSize = fs + 'px'; el.style.marginInlineStart = (-ink(el, fs).right) + 'px'; };
+          const fit = () => {
+            const lines = [...t.querySelectorAll('.ln')]; if (!lines.length) return;
+            const big = lines[lines.length - 1];
+            const box = t.closest('.hero-content').clientWidth;
+            const W = Math.round(innerWidth < 760 ? box * 0.88 : Math.min(box * 0.44, 540));   // רוחב המילה הגדולה
+            const fsBig = 100 * W / ink(big, 100).width;
+            set(big, fsBig);
+            lines.slice(0, -1).forEach(l => set(l, fsBig * 0.42));
+            if (sub && sub.textContent.trim()) set(sub, Math.max(20, fsBig * 0.17));
+          };
+          (document.fonts && document.fonts.ready ? document.fonts.ready : Promise.resolve()).then(fit);
+          addEventListener('resize', () => requestAnimationFrame(fit));
+        })();
         $('hero-subtitle').textContent = d.hero.subtitle;
         $('hero-btn').textContent = d.hero.button_text || '';
         $('hero-btn').hidden = !d.hero.button_text;   // empty text = button hidden
